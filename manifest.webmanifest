@@ -1,0 +1,22 @@
+{
+ "name": "My Beauty Studio",
+ "short_name": "Beauty Studio",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FDE9F0",
+ "theme_color": "#FFB3D1",
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
