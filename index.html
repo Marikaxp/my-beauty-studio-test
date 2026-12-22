@@ -5,7 +5,7 @@
 <title>My Beauty Studio, wersja B</title>
 <meta name="claude:search" content="Playable 3D mobile tycoon game in Polish about building a beauty salon. The player walks with a joystick, checks in clients, fetches products and performs multi-step nail, hair, lash, brow, foot, face and massage treatments, tidies up, collects cash, hires staff and expands the salon. Version B with bright flat pink and mint models; idle arcade genre.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#613446;--pink:#C94A82;--deep:#AD396F;--blush:#FDE2EE;--gold:#F6B643;--mint:#2E9684}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -86,12 +86,15 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 <div id="pick" hidden role="dialog" aria-label="Wybór kolorystyki"><h2 id="pickn"></h2><p><span class="vipb">+10% przychodu całego salonu</span></p><p>Wybierz styl gabinetu</p><div id="pickc"></div></div>
 
 <style>
-#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10vh 20px 6vh;text-align:center;z-index:6;background:linear-gradient(#FDE9F0 0,#FDE9F0e8 26%,#FDE9F000 48%,#FDE9F000 72%,#E878AA99)}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(20px,14vh,130px) 20px 5vh;text-align:center;z-index:6;background:linear-gradient(#FDE9F0 0,#FDE9F0e8 28%,#FDE9F000 46%,#FDE9F000 72%,#E878AA99)}
 #start h1{margin:0;line-height:0}#start h1 img{width:min(92vw,520px,62vh);height:auto}
-.big{height:62px;padding:0 44px;border-radius:31px;background:#fffaf6;color:var(--deep);font-size:23px;font-weight:800;box-shadow:0 8px 24px #55304240,inset 0 0 0 2px var(--gold)}
-.big:active{transform:translateY(2px)}
-#rq p{margin:0 auto 14px;max-width:330px;padding:12px 18px;border-radius:16px;background:#fffffff0;color:var(--deep);font-weight:700}#rq[hidden]{display:none}#rqn,#reset{margin-top:14px;height:44px;padding:0 22px;border-radius:22px;background:var(--deep);color:#fff;font-weight:600}
-#next{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);white-space:nowrap;font-size:20px;height:56px;padding:0 26px;z-index:3}
+.big,#rqn,#reset{position:relative;font-family:'Titan One',Nunito,sans-serif;font-weight:400;letter-spacing:.025em;color:#fff;text-shadow:0 3px 0 var(--lo),0 0 3px var(--lo);background:linear-gradient(var(--a),var(--b) 52%,var(--c));box-shadow:inset 0 -6px 0 #0000001f,0 0 0 4px #43204F,0 7px 0 4px #43204F,0 3px 0 10px #fff,0 11px 0 10px #43204F}
+.big{--a:#FF9AC8;--b:#FB569F;--c:#E02A80;--lo:#A3195F;height:64px;padding:0 42px;border-radius:32px;font-size:27px}
+.big::before,#rqn::before,#reset::before{content:'';position:absolute;left:16px;right:16px;top:6px;height:26%;border-radius:99px;background:#fff;opacity:.5;pointer-events:none}
+.big:disabled{--a:#F3BFD6;--b:#E59BBC;--c:#D585AA;--lo:#A65C80}.big:focus-visible,#rqn:focus-visible,#reset:focus-visible{outline:4px solid #F6B643;outline-offset:14px}
+.big:active,#rqn:active,#reset:active{translate:0 4px}
+#rq p{margin:0 auto 14px;max-width:330px;padding:12px 18px;border-radius:16px;background:#fffffff0;color:var(--deep);font-weight:700}#rq[hidden]{display:none}#rqn,#reset{--a:#7BE6D2;--b:#45C3AE;--c:#2A9F8D;--lo:#17635B;margin-top:34px;height:48px;padding:0 28px;border-radius:24px;font-size:19px}#rq p{margin-bottom:26px}#rqy{font-size:22px;padding:0 30px;white-space:nowrap}@media(max-height:560px){#start{padding-top:12px}}
+#next{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);white-space:nowrap;font-size:20px;height:56px;padding:0 26px;z-index:3;position:fixed}
 </style>
 <div id="start"><h1><img src="logo.svg" alt="My Beauty Studio"></h1><div><button class="big" id="go" disabled>Wczytywanie</button><br><button id="reset" hidden>Nowa gra</button><div id="rq" hidden><p>Rozpocząć od nowa? Dotychczasowy postęp zostanie usunięty.</p><button class="big" id="rqy">Rozpocznij od nowa</button><br><button id="rqn">Anuluj</button></div></div></div>
 <button class="big" id="next" hidden>Otwórz nowy salon</button>
@@ -834,9 +837,9 @@ function setQ(q){QL=cl(q,0,4);const m=QS[QL][2],h=sun.shadow;if(!!QS[QL][1]!==su
 function quality(raw){if(raw>.25)return;if(warm<5){warm+=raw;return}slow+=(raw-slow)*.03;wT+=raw;wN++;if(wT<3||wN<8)return;const a=wT/wN;wT=wN=0;
  if(a>.045){if(QL<4){bad[QL]++;setQ(QL+(a>.09?2:1))}}else if(a<.022&&QL>0&&bad[QL-1]<2){okT+=3;if(okT>=9)setQ(QL-1)}else okT=0}
 function size(){W=innerWidth;H=innerHeight;const P=devicePixelRatio||1;D=Math.min(2.6,P);GD=QL>3?Math.min(QS[4][0],P):Math.min(QS[QL][0],P);ren.setPixelRatio(GD);ren.setSize(W,H,false);ov.width=W*D;ov.height=H*D;cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
-function camera(dt){const a=W/H,vis=Math.max(12.2/a,14.5),dist=(zf+=((cine?.66:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;const n_=slabs(),x0=Math.min(...n_.filter(s=>hero.z<s[3]+4&&hero.z>s[2]-8).map(s=>s[0]))-1,x1=Math.max(...n_.filter(s=>hero.z<s[3]+4&&hero.z>s[2]-8).map(s=>s[1]))+1;let tx=x1-x0>2*half?cl(hero.x,x0+half,x1-half):(x0+x1)/2,tz=hero.z-.6;if(!playing){tx=ROOM.rcp.x;tz=ROOM.rcp.z+1}if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.9;cam.position.set(cx,Math.sin(p)*dist,cz+Math.cos(p)*dist);cam.lookAt(cx,.5,cz);seeSek(cx,cz,half,vis);sun.position.set(cx-6,18,cz+7);sun.target.position.set(cx,0,cz)}
+function camera(dt){const a=W/H,vis=Math.max(12.2/a,14.5),dist=(zf+=((cine?.66:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;const n_=slabs(),x0=Math.min(...n_.filter(s=>hero.z<s[3]+4&&hero.z>s[2]-8).map(s=>s[0]))-1,x1=Math.max(...n_.filter(s=>hero.z<s[3]+4&&hero.z>s[2]-8).map(s=>s[1]))+1;let tx=x1-x0>2*half?cl(hero.x,x0+half,x1-half):(x0+x1)/2,tz=hero.z-.6;if(!playing){tx=ROOM.rcp.x;tz=ROOM.rcp.z+(a<1?-1.5:.2)}if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.9;cam.position.set(cx,Math.sin(p)*dist,cz+Math.cos(p)*dist);cam.lookAt(cx,.5,cz);seeSek(cx,cz,half,vis);sun.position.set(cx-6,18,cz+7);sun.target.position.set(cx,0,cz)}
 let shown=-1,last=0,sv=0,hudT=0;
-const VER=27,TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<5&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
+const VER=28,TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<5&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const t_=performance.now(),raw=last?Math.max(0,(t_-last)/1000):.016,dt=Math.min(2,raw);last=t_;if(playing)quality(raw);{const k=QS[QL][1];ren.shadowMap.autoUpdate=k===1;if(k>1&&fN++%k===0)ren.shadowMap.needsUpdate=true}if(playing||tA<.05)for(let q=dt;q>1e-4;q-=.04)update(Math.min(.04,q));camera(dt);hud(dt);ren.render(scene,cam);overlay(dt);music();sv+=dt;if(sv>4){sv=0;if(playing)save()}}
 addEventListener('pagehide',()=>playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden){playing&&save();AC&&AC.suspend()}else AC&&AC.resume()});
 const rqs=on=>{$('rq').hidden=!on;$('go').hidden=on;$('reset').hidden=on};$('reset').onclick=()=>rqs(true);$('rqn').onclick=()=>rqs(false);
