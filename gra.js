@@ -6,8 +6,8 @@ const fmt=n=>{n=Math.floor(n);return n<10000?String(n):n<1e6?(n/1e3).toFixed(n<1
 /* ───────── DANE GRY: ceny, zabiegi, kolejność rozbudowy ───────── */
 const LOC=[
  {name:'Różany zakątek',mul:1,cm:1,wall:'#F5B1D0',wall2:'#ECA2BF',deep:'#AD396F',base:'#EF91BB',acc:'#C94A82',soft:'#FAD4E5',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','wood','tile','wood']},
- {name:'Miejski loft',mul:4,cm:11,wall:'#F0E3D4',wall2:'#DFCCB6',deep:'#89674E',base:'#C5A483',acc:'#A17E5F',soft:'#F1E5D6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','tile','tile','tile','tile']},
- {name:'Nadmorskie spa',mul:16,cm:70,wall:'#B3E5D8',wall2:'#97D3C4',deep:'#278579',base:'#79CDB9',acc:'#2E9684',soft:'#D3F2E6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','tile','wood','tile']}];
+ {name:'Miejski loft',mul:4,cm:5,wall:'#F0E3D4',wall2:'#DFCCB6',deep:'#89674E',base:'#C5A483',acc:'#A17E5F',soft:'#F1E5D6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','tile','tile','tile','tile']},
+ {name:'Nadmorskie spa',mul:16,cm:24,wall:'#B3E5D8',wall2:'#97D3C4',deep:'#278579',base:'#79CDB9',acc:'#2E9684',soft:'#D3F2E6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','tile','wood','tile']}];
 const KIND=[null,
  {id:'nail',r:'Manicure',name:'Manicure',price:10,unl:'Zdobienie premium'},
  {id:'hair',r:'Hair',name:'Fryzjerstwo',price:25,tw:1,unl:'Koloryzacja premium'},
@@ -33,7 +33,7 @@ const NK=KIND.length;
 /* TEMPO GRY: sekundy i prędkości w jednym miejscu. clean = łączny czas sprzątania stanowiska */
 const TEMPO={work:2,auto:1.6,desk:4,buy:1.3,hero:4.3,staff:3.4,guest:3.5};
 /* [nazwa, meldowanie, sprzątanie miejsca, zabieg, prędkość: gracz, zespół, klientki] */
-const TPS=[['Spokojne',4,2,5,4.3,3.4,3.5],['Szybkie',3,1.5,4,5,4.2,4.4],['Bardzo szybkie',2,1,3,5.7,5,5.2]];
+const TPS=[['Spokojne',4,2,5,4.3,3.4,3.5],['Szybkie',2.4,1.5,4,5.6,4.9,5.2],['Bardzo szybkie',2,1,3,5.7,5,5.2]];
 const setTempo=i=>{const q=TPS[i]||TPS[1];Object.assign(TEMPO,{desk:q[1],clean:q[2],svc:q[3],hero:q[4],staff:q[5],guest:q[6]})};
 /* PLAN SALONU jak w My Hotel: otwarta recepcja z ladą na osi, za nią korytarz z gabinetami po obu stronach
    i drzwiami od korytarza (rzędy 1-3), dalej poprzeczne hole z gabinetami otwartymi od frontu (rzędy 4-6).
@@ -52,19 +52,18 @@ const ZD=[];function layRooms(){ZF[0]=ZF0;ZF[1]=4.25;
 const inR=(R_,q)=>[R_.x+q[0]*RS*R_.mx,R_.z+q[q.length-1]*RS];
 const PADS=[],PID={};
 /* kolejność rozbudowy: [id, koszt, wymagany zakup]. Na początku po jednym zakupie naraz */
-const ORDER=[['m1',0,''],['m2',40,'m1'],['m3',80,'m2'],['h1',130,'m3'],['kuch',150,'h1'],['w1',180,'kuch'],['wc',190,'w1'],['h2',200,'wc'],['wait',210,'h2'],['cln',230,'wait'],['l1',260,'cln'],['k1',290,'l1'],['rec',310,'k1'],['szat',320,'rec'],['p1',360,'szat'],['w2',400,'p1'],['o1',450,'w2'],['cafe',520,'o1'],['sup',560,'cafe'],['f1',650,'sup'],['w3',760,'f1'],['x1',900,'w3'],['szt',980,'x1'],['g1',1200,'szt'],['w4',1500,'g1'],['bar',1800,'w4'],['sh',2100,'bar'],['w5',2500,'sh'],['sa',3000,'w5'],['w6',3500,'sa'],['ja',4300,'w6'],['wn',5000,'ja'],['rec2',5600,'wn'],['cl2',6300,'rec2']];
-const KM=3.5;ORDER.forEach((o,i)=>{if(i>5){const q=o[1]*(1+KM*Math.pow((i-5)/(ORDER.length-6),.8)),z=q<1000?10:50;o[1]=Math.round(q/z)*z}});
+const ORDER=[['m1',0,''],['m2',30,'m1'],['w1',50,'m2'],['cln',80,'w1'],['h1',110,'cln'],['w2',130,'h1'],['rec',140,'w2'],['kuch',160,'rec'],['wc',180,'kuch'],['wait',200,'wc'],['l1',290,'wait'],['w3',380,'l1'],['m3',450,'w3'],['k1',580,'m3'],['szat',670,'k1'],['h2',810,'szat'],['p1',1000,'h2'],['w4',1250,'p1'],['sup',1400,'w4'],['o1',1700,'sup'],['cafe',2000,'o1'],['bar',2450,'cafe'],['f1',3150,'bar'],['w5',3750,'f1'],['szt',4200,'w5'],['x1',5000,'szt'],['g1',6200,'x1'],['w6',7500,'g1'],['cl2',8500,'w6'],['sh',9900,'cl2'],['sa',11800,'sh'],['rec2',13800,'sa'],['ja',16300,'rec2'],['wn',18900,'ja']];
 const CREWN={rec:'Recepcjonistka',rec2:'Menedżerka',w1:'Stylistka',wn:'Druga stylistka',w2:'Fryzjerka',w3:'Wizażystka',w4:'Kosmetyczka',w5:'Druga kosmetyczka',w6:'Terapeutka SPA',bar:'Baristka',szt:'Szatniarka',cln:'Sprzątanie',cl2:'Sprzątanie',sup:'Pomoc zaplecza'};
 function makePads(){layRooms();PADS.length=0;for(const k in PID)delete PID[k];
  /* pola pracownic leżą pośrodku korytarza i holi, bo cały zespół pracuje w całym salonie */
- const mid={w1:ZF[2],cln:ZF[2],wn:ZF[2],sup:ZF[2],w2:ZF[3],cl2:ZF[3],szt:3.9,w3:ZF[5],w4:ZF[6],w5:ZF[8],w6:ZF[9],bar:ROOM.cafe.pz};
+ const mid={w1:ZF[2],cln:ZF[2],wn:ZF[2],sup:ZF[2],w2:ZF[3],cl2:ZF[3],szt:3.9,w3:ZF[5],w4:ZF[6],w5:ZF[7],w6:ZF[8],bar:ROOM.cafe.pz};
  for(const[id,cost,req]of ORDER){const R_=ROOM[id];if(R_)PADS.push({id,t:'room',k:R_.k,cost,req,n:({h2:'Fryzjerstwo'})[id]||KIND[R_.k].name,x:R_.px,z:R_.pz});
   else PADS.push({id,t:'staff',role:id==='rec'||id==='rec2'?'rec':id==='szt'?'szt':id==='sup'?'sup':id[0]==='c'?'cln':'w',cost,req,n:CREWN[id],x:id==='rec'||id==='rec2'?-2.76*side():id==='bar'?ROOM.cafe.px:0,z:id==='rec'||id==='rec2'?6.1:mid[id]??0})}
  PADS.forEach(p=>PID[p.id]=p)}
 /* gabinet widać dopiero po zakupie; wcześniej w holu, przy jego przyszłych drzwiach, pojawia się samo pole zakupu */
-const reqOK=(id,req)=>{const t=S.tip||{};return!!req&&has(req)&&(id!=='m2'||!!t.cl||S.loc>0)&&(id!=='w1'||S.loc>0||S.served>=(t.s2||0)+4)&&(id!=='m3'||has('m2'))&&(has(id)||lvl()>=(KLOD[id]||0))};
+const reqOK=(id,req)=>{const t=S.tip||{};return!!req&&has(req)&&(id!=='m2'||!!t.cl||S.loc>0)&&(id!=='w1'||S.loc>0||S.served>=(t.s2||0)+2)&&(id!=='m3'||has('m2'))&&(has(id)||lvl()>=(KLOD[id]||0))};
 /* gwiazdki: pomieszczenie 3, pracownica 2, gabinet VIP 3; poziom liczy się zawsze z tego, co stoi w salonie */
-const PROG=[0,8,18,28,40,50,56,66,74,85,97,109,121,133,145],KLOD={kuch:2,wait:3,l1:4,szat:4,p1:5,cafe:5,f1:6,g1:8,ja:9};
+const PROG=[0,8,18,28,40,50,56,66,74,85,97,109,121,133,145],KLOD={kuch:2,l1:3,p1:5,cafe:6,f1:6,g1:7,ja:9};
 const gwN=()=>S.built.reduce((a,i)=>a+(i==='m1'?0:PLAN.some(q=>q[0]===i)?3:2),0)+3*Object.keys(S.rl).filter(k=>S.rl[k]>1).length,lvl=()=>{const g=gwN();let l=1;while(l<PROG.length&&g>=PROG[l])l++;return l};
 const glP=()=>{const o=ORDER.find(o=>!has(o[0])&&reqOK(o[0],o[2]));return o?o[0]:''};
 const isUp=q=>q[0]==='rcp'||has(q[0])||glP()===q[0];
@@ -74,12 +73,12 @@ const STYL=[['Rose','Różowy'],['Mint','Turkusowy'],['Beige','Beżowy']],VIPP=.
 const BEZV=['rcp','back','wc','sh','wait','kuch','szat','cafe'],lvR=id=>BEZV.includes(id)?1:S.rl[id]||1,pR=id=>lvR(id)>1?1+(S.rv[id]||0):0,nVip=()=>Object.keys(rooms).filter(i=>lvR(i)>1).length;
 const vipC=id=>{const o=ORDER.find(o=>o[0]===id);return Math.round(Math.max(110,o?o[1]*1.15:150)*L().cm/10)*10};
 const UPS=[
- {id:'spd',n:'Szybkość właścicielki',d:'Szybsze poruszanie się po salonie',c:250,g:2.6},
- {id:'cap',n:'Pojemność rąk',d:'Więcej produktów i ręczników przenoszonych naraz',c:200,g:2.6},
- {id:'wrk',n:'Tempo pracy',d:'Szybsze zabiegi, obsługa i sprzątanie',c:350,g:2.7},
- {id:'stf',n:'Szkolenie zespołu',d:'Pracownice poruszają się i pracują szybciej',c:700,g:2.7},
- {id:'tip',n:'Hojniejsze napiwki',d:'Każda klientka płaci o 10% więcej',c:500,g:2.8},
- {id:'rol',n:'Rolki',d:'Właścicielka jeździ po salonie o 40% szybciej',c:1800,g:1,mx:1,od:'h1'}],mxU=u=>u.mx||5,odU=u=>!u.od||has(u.od);
+ {id:'spd',n:'Szybkość właścicielki',d:'Szybsze poruszanie się po salonie',c:150,g:2.6},
+ {id:'cap',n:'Pojemność rąk',d:'Więcej produktów i ręczników przenoszonych naraz',c:120,g:2.6},
+ {id:'wrk',n:'Tempo pracy',d:'Szybsze zabiegi, obsługa i sprzątanie',c:200,g:2.7},
+ {id:'stf',n:'Szkolenie zespołu',d:'Pracownice poruszają się i pracują szybciej',c:300,g:2.7},
+ {id:'tip',n:'Hojniejsze napiwki',d:'Każda klientka płaci o 10% więcej',c:350,g:2.8},
+ {id:'rol',n:'Rolki',d:'Właścicielka jeździ po salonie o 40% szybciej',c:900,g:1,mx:1,od:'h1'}],mxU=u=>u.mx||5,odU=u=>!u.od||has(u.od);
 const HAIR=['#F6CB5B','#E5AD4C','#AB4A35','#432C34','#EE82A5','#8C68C4'],DRESS=['#FFF0D2','#7C5DBA','#46B8A7','#F0A13E','#50B4D2','#B280A4'];
 
 /* ───────── ZAPIS ───────── */
@@ -1480,7 +1479,7 @@ function quality(raw){if(raw>.25)return;if(warm<5){warm+=raw;return}slow+=(raw-s
 function size(){W=innerWidth;H=innerHeight;const P=devicePixelRatio||1;D=Math.min(2,P);GD=QL>3?Math.min(QS[4][0],P):Math.min(QS[QL][0],P);ren.setPixelRatio(GD);ren.setSize(W,H,false);ov.width=W*D;ov.height=H*D;cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let camW=16;function camera(dt){const a=W/H,vis=Math.max(10/a,a<1?13.5:13),dist=(zf+=((cine?.66:gwC?.7:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;let tx=hero.x-.6*YS,tz=hero.z-.6*YC;if(!playing){tx=0;tz=ROOM.rcp.z+(a<1?-1.8:-.4)}camW=vis;if(cine)pan=null;if(pan){tx=pan.x;tz=pan.z}else if(gwC&&!cine){tx=gwC.g.x;tz=gwC.g.z-.5}else if(przW&&przW.t>0&&playing&&przW.c.br){przW.t-=dt;tx=przW.c.x;tz=przW.c.z}else if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=panOn?1:1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.86,h=Math.cos(p)*dist;cam.position.set(cx+YS*h,Math.sin(p)*dist,cz+YC*h);cam.lookAt(cx,.5,cz);const e=(half+vis)*.72;seeSek(cx,cz,e,e*1.15);sun.position.set(cx-9,18,cz+1);sun.target.position.set(cx,0,cz)}
 let shown=-1,last=0,sv=0,hudT=0;
-const VER='G14',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
+const VER='G15',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const t_=performance.now();if(!playing&&last&&t_-last<500)return;const raw=last?Math.max(0,(t_-last)/1000):.016,dt=Math.min(2,raw);last=t_;if(playing)quality(raw);{const k=QS[QL][1];ren.shadowMap.autoUpdate=k===1;if(k>1&&fN++%k===0)ren.shadowMap.needsUpdate=true}if(playing||tA<.05)for(let q=dt;q>1e-4;q-=.04)update(Math.min(.04,q));camera(dt);hud(dt);paint();overlay(dt);diaUI(dt);if(playing)rozStep(dt);music();sv+=dt;if(sv>4){sv=0;if(playing)save()}}
 addEventListener('pagehide',()=>playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden){playing&&save();AC&&AC.suspend()}else AC&&AC.resume()});
 const rqs=on=>{$('rq').hidden=!on;$('go').hidden=on;$('reset').hidden=on};$('reset').onclick=()=>rqs(true);$('rqn').onclick=()=>rqs(false);
