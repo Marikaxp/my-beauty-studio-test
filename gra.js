@@ -90,13 +90,13 @@ const UPS=[
  {id:'cap',n:'Pojemność rąk',d:'Więcej produktów i ręczników przenoszonych naraz',c:120,g:2.6},
  {id:'wrk',n:'Tempo pracy',d:'Szybsze zabiegi, obsługa i sprzątanie',c:200,g:2.7},
  {id:'stf',n:'Szkolenie zespołu',d:'Pracownice poruszają się i pracują szybciej',c:300,g:2.7},
- {id:'tip',n:'Hojniejsze napiwki',d:'Każda klientka płaci o 10% więcej',c:350,g:2.8},
+ {id:'tip',n:'Hojniejsze klientki',d:'Każda klientka płaci o 10% więcej',c:350,g:2.8},
  {id:'rol',n:'Rolki',d:'Właścicielka jeździ po salonie o 40% szybciej',c:900,g:1,mx:1,od:'h1'}],mxU=u=>u.mx||5,odU=u=>!u.od||has(u.od);
 const HAIR=['#F6CB5B','#E5AD4C','#AB4A35','#432C34','#EE82A5','#8C68C4'],DRESS=['#FFF0D2','#7C5DBA','#46B8A7','#F0A13E','#50B4D2','#B280A4'];
 
 /* ───────── ZAPIS ───────── */
 const KEY='my-beauty-studio-g1';
-const fresh=()=>({loc:0,money:0,dia:0,pz:1,paid:{},built:['m1'],up:{spd:0,cap:0,wrk:0,stf:0,tip:0,rol:0},lv:Array(NK).fill(1),rl:{},rv:{},tip:{},hair:0,dress:0,served:0,snd:true,pile:0,tempo:1});
+const fresh=()=>({loc:0,money:50,dia:0,pz:1,paid:{},built:['m1'],up:{spd:0,cap:0,wrk:0,stf:0,tip:0,rol:0},lv:Array(NK).fill(1),rl:{},rv:{},tip:{},hair:0,dress:0,served:0,snd:true,pile:0,tempo:1});
 WYMIARY.Manicure=[6.75,5.1];for(const n in WYMIARY)if(n!=='Reception')WYMIARY[n]=[n==='Waiting'||n==='Cloak'?5.2:6.75,WYMIARY[n][1]];
 for(const k of KIND)if(k){const g=n=>POKOJE[k.r+'_'+n],R=k.r,ro=[1.98,2.52,1.24,1.78],
  b=R==='Waiting'?[[-3.07,3.07,-2.49,-2.28],[-2.59,-.77,-1.53,-.63],[.54,2.36,-1.53,-.63],[-.5,.5,.02,.96]]:R==='Staff'?[[-2.88,2.88,-2.38,-2.17],[-2.45,2.05,-2.16,-1.58],[2.02,3.22,-2.2,-1.25],[2.18,3.05,-.56,.13],[1.55,3.12,.95,1.76]]:R==='Cloak'?[...g(0).b.slice(0,1),[-2.6,2.75,-2.17,-1.58],[-.75,2.6,.12,.62],[.62,2.38,1.76,2.24],[-2.62,-2.18,1.54,1.96]]:R==='Kitchen'?[...g(0).b,[2.3,2.75,-1.75,-1.3]]:R==='Manicure'?[[-3.36,3.36,-2.54,-2.32],[-2.5,-1.4,-2.3,-1.68],[1.4,2.5,-2.3,-1.68],[-.44,.44,-1.06,-.21],[-1.16,1.16,-.3,.6],[1.98,2.52,1.24,1.78]]:R==='Pedicure'?g(0).b:R==='Jacuzzi'?[g(0).b[0],[-1.35,2.05,-1.95,1.25],[-3.08,-2.12,-2.6,-1.5],[-3.02,-2.42,-1.08,-.52],[2.35,3.0,0,.6],[2.35,2.85,1.05,1.55]]:R==='Showers'?[...g(0).b,[-3,-2.35,.35,1.55]]:R==='Sauna'?[g(0).b[0],[-2.95,2,-2.4,-1],[1.72,2.64,.09,.89],[.79,1.33,.3,.83]]:R==='Cafe'?[...g(0).b,[3.2,3.7,2.05,2.55]]:g(0).b.slice();
@@ -385,7 +385,7 @@ const stand=q=>{if(q.sn===navN)return q.sp_;q.sn=navN;const R_=ROOM[q.rm];if(q.b
 const stocks=()=>[...stations.filter(s=>s.tm&&SZM(s.rm)===s.rm&&shelfOf(s.t)),...bars.filter(b=>shelfOf(b.t))];
 /* zachcianki w poczekalni: od czasu do czasu kawa albo czasopismo */
 let wantT=8;const wants=t=>queue.filter(g=>g.want&&(!t||g.want===t)&&(g.mode==='sit'||!rooms.wait&&g.ready)),bareq=t=>bars.find(b=>b.t===t);
-function giveG(g,c){if(hero.srv)ev('zach');const t=g.want;g.want=null;g.had=1;g.happy=1.4;g.gift=mesh(giftG(t),false);g.gift.position.set(0,.86,.36);g.gift.scale.setScalar(t==='kaw'?1.3:1);g.o.add(g.gift);(rooms.wait?dropTip:(q,v)=>payAt(g,Math.round(v)))('wait',priceOf(1)*(.7+R()*.8)+KIND[2].price*L().mul*.1*S.built.length/8);burst(g.x,1.8,g.z,6);sfx('done')}
+function giveG(g,c){if(hero.srv)ev('zach');const t=g.want;g.want=null;g.had=1;g.happy=1.4;g.gift=mesh(giftG(t),false);g.gift.position.set(0,.86,.36);g.gift.scale.setScalar(t==='kaw'?1.3:1);g.o.add(g.gift);((q,v)=>payAt(g,Math.round(v)))('wait',priceOf(1)*(.7+R()*.8)+KIND[2].price*L().mul*.1*S.built.length/8);burst(g.x,1.8,g.z,6);sfx('done')}
 let brakT=0;
 function supHero(dt){if(hero.vel){return}const cap=capOf();
  for(const[t]of SHELVES){const f=shelfOf(t);if(!f||Math.hypot(hero.x-f.x,hero.z-f.z)>.62)continue;const need=stocks().filter(q=>q.t===t).reduce((a,q)=>a+q.max-q.sup,0);if(need>(hero.nt===t?hero.n:0)&&(hero.nt!==t||hero.n<cap)){rackT+=dt;if(rackT>.25){rackT=0;if(hero.nt!==t){hero.n=0;hero.nt=t}hero.n++;sfx('pop')}}}
@@ -975,7 +975,7 @@ function requeue(){miejsca();queue.forEach((g,i)=>{const q=qpos(i),kl=g.ms!=null
  g.go(q[2]?zUlicy(g,q[0],q[1]+.75):Math.hypot(g.x-q[0],g.z-q[1])<3&&Math.abs(g.x-q[0])<.6?[[q[0],q[1]]]:zUlicy(g,q[0],q[1]),()=>{g.ready=true;if(q[2]){const B=g.sofa={x:q[0],y:.52*RS+.07-.684,z:q[1],rot:0,f:.42};g.play(kIn([g.x,g.z],B),()=>{g.o.position.set(B.x,B.y,B.z);g.o.rotation.set(0,0,0);g.mode='sit'})}else g.face=PI})})}
 const AUXR=['wait','back','wc','cafe','sh','kuch','szat'];
 const incM=()=>1+.05*AUXR.filter(has).length+VIPP*nVip();
-const priceOf=(k,vip,m=1)=>Math.round(KIND[k].price*m*L().mul*(1+.1*S.up.tip)*incM()*ogM()*slM()*albM(k)*(vip?3:1));
+const CENA=1,priceOf=(k,vip,m=1)=>Math.round(KIND[k].price*CENA*m*L().mul*(1+.1*S.up.tip)*incM()*ogM()*slM()*albM(k)*(vip?3:1));
 let recP=0;const isFree=s=>s.state==='free'&&!KIND[s.k].aux;
 const step=s=>s.o&&s.o.st[s.i],needs=s=>{const q=step(s);return s.state==='wait'&&q&&q.t==='F'?q.it.filter(i=>!i.got):[]};
 /* biały szlafrok w strefie SPA */
@@ -1010,6 +1010,7 @@ function payAt(g,v){zarT(v);const n=cl(Math.round(v/L().mul/2.5),3,8);for(let i=
 /* napiwek: kilka banknotów rozrzuconych po gabinecie; niezebrane zostają i przybywa ich z każdą hojną klientką */
 /* gdzie w danym pokoju leży napiwek: róg biurka, toaletki albo szafki */
 const RAY_=new T.Raycaster(),TIPM={1:[.74,.4],2:[-.55,-1.72],3:[-.62,-1.7],4:[1.5,-1.68],5:[1.5,-1.68],6:[1.5,-1.68],7:[1.5,-1.68],8:[1.5,-1.68],9:[1.5,-1.68],10:[1.25,-1.5],11:[1.75,1.75],12:[-2.68,1.45],13:[1.72,-1.62],14:[-1.9,1.78]};
+let napN=4+(R()*3|0);
 function dropTip(rm,v){const r=rooms[rm];if(!r||!(v>0))return;zarT(v);v=Math.max(1,Math.round(v));const R_=r.R_,n=Math.min(v,R()<.5?1:2),q=TIPM[r.k]||[1.6,1.2],[tx,tz]=inR(R_,q);let left=v,y=.03;{RAY_.set(V1.set(tx,1.75,tz),V2.set(0,-1,0));RAY_.far=1.75;r.m.updateMatrixWorld();const h=RAY_.intersectObject(r.m,false)[0];if(h&&h.point.y>.3)y=h.point.y+.004}
  for(let i=0;i<n;i++){const a=i===n-1?left:Math.floor(v/n);left-=a;if(r.tips.length>3){r.tips[i].v+=a;continue}const j=r.tips.length,m=mesh(noteG[0]);m.scale.setScalar(.8);m.position.set(tx+[0,.05,-.04,.03][j],y+j*.031,tz+[0,.03,.05,-.02][j]);m.rotation.y=.25+[0,.22,-.18,.1][j];world.add(m);r.tips.push({m,v:a})}}
 const tipSum=()=>Object.values(rooms).reduce((a,r)=>a+r.tips.reduce((b,q)=>b+q.v,0),0);
@@ -1029,7 +1030,7 @@ const kurtka=(g,i)=>{if(g.km)return{kk:i+1};const p=g.spec||{},k=[i,p.skin,p.hai
 const pokG=g=>g.km?{kk:0}:({body:g.b.geometry,skirt:g.sk.geometry,th:g.th[0].geometry,sh:g.sh[0].geometry,ua:g.ua[0].geometry,fa:g.fa[0].geometry,long:g.long});
 const wolnyW=()=>{for(let i=0;i<NW_;i++)if(!wiesz[i])return i;return-1};
 function doSzatni(g){const n=[0,1,2].find(i=>!szq.some(q=>q.szn===i));if(!rooms.szat||n==null||wolnyW()<0||R()>.65)return false;g.kur=R()*KURT.length|0;g.pod=pokG(g);g.set(kurtka(g,g.kur));g.szn=n;g.szr=0;g.szt=0;szq.push(g);const t=inR(ROOM.szat,SZL[n]);g.go(zUlicy(g,...t),()=>{g.szr=1;g.face=PI});return true}
-function powies(g,ob){const i=wolnyW(),R_=ROOM.szat,m=mesh(kurtG(g.kur)),q=inR(R_,[-2.2+i*.345,-1.8]);m.position.set(q[0],0,q[1]);m.scale.setScalar(RS*.98);m.rotation.y=.95*Math.sign(R_.mx);world.add(m);wiesz[i]=m;g.wie=i;g.set(g.pod);szq=szq.filter(q=>q!==g);szP=0;burst(q[0],1.6,q[1],5);if(ob){dropTip('szat',priceOf(1)*(.4+R()*.5));g.happy=.8;sfx('done')}queue.push(g);requeue()}
+function powies(g,ob){const i=wolnyW(),R_=ROOM.szat,m=mesh(kurtG(g.kur)),q=inR(R_,[-2.2+i*.345,-1.8]);m.position.set(q[0],0,q[1]);m.scale.setScalar(RS*.98);m.rotation.y=.95*Math.sign(R_.mx);world.add(m);wiesz[i]=m;g.wie=i;g.set(g.pod);szq=szq.filter(q=>q!==g);szP=0;burst(q[0],1.6,q[1],5);if(ob){payAt(g,Math.round(priceOf(1)*(.4+R()*.5)));g.happy=.8;sfx('done')}queue.push(g);requeue()}
 function szatStep(dt){if(!rooms.szat)return;const p=inR(ROOM.szat,SZP),c=staff.find(c=>c.role==='szt'&&!c.br&&!c.path.length),h=!hero.vel&&Math.hypot(hero.x-p[0],hero.z-p[1])<.85,g=szq.find(g=>g.szr);if(!rooms.szat.mk){const m=rooms.szat.mk=new T.Mesh(markG,new T.MeshBasicMaterial({color:L().acc,transparent:true,opacity:.7,depthWrite:false}));m.rotation.x=-PI/2;m.position.set(p[0],.065,p[1]);world.add(m)}rooms.szat.mk.visible=!!g&&!na('szt')&&!h;rooms.szat.mk.scale.setScalar(1+Math.sin(tA*4)*.05);for(const q of[...szq])if(q.szr&&(q.szt+=dt)>18&&q!==g)powies(q,0);
  if(g&&(h||c)){szP+=dt/1.1*Math.max(h?heroW():0,c?stfW()*trV('szt'):0);if(h){hero.face=0;hero.work=.12;hero.task=null}if(c)c.work=.12;if(szP>=1)powies(g,1)}else{szP=0;if(g&&g.szt>18)powies(g,0)}}
 function wyjdz(g){const v=side(),wyj=()=>g.go([...route(g.x,g.z,1.95*v,11.5),[1.9*v,13.6],[pick([-15,15]),14]],()=>{g.dead=true});if(g.wie==null)return wyj();const t=inR(ROOM.szat,[-1.45+R()*.5,.75+R()*.7]);g.go(route(g.x,g.z,...t),()=>{const m=wiesz[g.wie];if(m)world.remove(m);wiesz[g.wie]=null;g.wie=null;g.set(kurtka(g,g.kur));sfx('pop');wyj()})}
@@ -1055,8 +1056,8 @@ function leave(g){if(!g.v)g.v={};const wc=freeAt(13).filter(s=>s.sup>0),cf=freeA
  if(cf.length&&!g.v.cf&&R()<.38&&(has('bar')||cf.length===cn)){g.v.cf=1;return use(pick(cf),g,after('Kawa i deser',[W_(1.2,'Przygotowanie kawy','cup'),A_(4,'Kawa i deser','cup','on')],leave,1))}
  wyjdz(g)}
 function finish(s){s.props.forEach(m=>world.remove(m));s.props=[];const g=s.g,o=s.o;s.g=null;s.prog=0;standUp(s,g);s.at=null;s.o=null;
- if(o.then){s.state='free';if(s.k===13){s.sup=Math.max(0,s.sup-1);dropTip(s.rm,priceOf(1)*(.4+R()*.6))}if(o.pay)dropTip(s.rm,priceOf(s.k));if(R()<.45)soil(s,['wipe']);return o.then(g)}
- morph(g,o.ch);if(KIND[s.k].tw){const h=towS(s);h.sup=Math.max(0,h.sup-1)}S.served++;ocena(g,s);ev('obs');if(g.vip)ev('vip');if(s.k===1)ev('paz');if(s.k===2)ev('wlo');if(S.served===3||S.served===20)kropki();if(S.served<2||R()<.68)dropTip(s.rm,Math.max(2*L().mul,g.pay*(.2+R()*.45)));g.st='out';g.happy=1.2;sfx('done');burst(g.x,1.8,g.z,g.vip?12:6);
+ if(o.then){s.state='free';if(s.k===13){s.sup=Math.max(0,s.sup-1);payAt(g,Math.round(priceOf(1)*(.4+R()*.6)))}if(o.pay)payAt(g,priceOf(s.k));if(R()<.45)soil(s,['wipe']);return o.then(g)}
+ morph(g,o.ch);if(KIND[s.k].tw){const h=towS(s);h.sup=Math.max(0,h.sup-1)}S.served++;ocena(g,s);ev('obs');if(g.vip)ev('vip');if(s.k===1)ev('paz');if(s.k===2)ev('wlo');if(S.served===3||S.served===20)kropki();if(--napN<=0||g.vip){napN=4+(R()*3|0);dropTip(s.rm,Math.max(5*L().mul,g.pay*(g.vip?.3:.6)))}g.st='out';g.happy=1.2;sfx('done');burst(g.x,1.8,g.z,g.vip?12:6);
  soil(s,s.k===2||s.k===3?[s.k===2?'broom':'wipe','tidy','ster']:s.k>9?['wipe','wip2','wip3']:['wipe','tidy','ster']);if(isTut()&&S.served<2)say('Gabinet do posprzątania');
  const sh=freeAt(12);if((s.k===10||s.k===11)&&sh.length&&R()<.8)use(pick(sh),g,after('Prysznic',[A_(3.5,'Prysznic','show','on')],leave));else leave(g)}
 /* ręczniki: wspólny zapas dla pomieszczenia */
@@ -1353,7 +1354,7 @@ $('go').onclick=()=>{own();initA();playing=true;$('start').hidden=true;$('hud').
 /* ───────── ROZWÓJ: zadania dnia, żetony, szkolenia, ogród, mapa salonów, zapis w chmurze ───────── */
 let dzisT='';const dzis=()=>{if(dzisT)return dzisT;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* rodzaje zadań: [treść, liczby, warunek] */
-const ZAD={obs:['Obsłuż klientki',[8,12,16,20],()=>1],spr:['Posprzątaj stanowiska',[10,15,20],()=>1],nap:['Zbierz napiwki',[5,8,12],()=>1],
+const ZAD={obs:['Obsłuż klientki',[8,12,16,20],()=>1],spr:['Posprzątaj stanowiska',[10,15,20],()=>1],nap:['Zbierz napiwki',[2,3,4],()=>1],
  pie:['Odbierz pieniądze z kasy',[4,6,8],()=>1],kup:['Kup rozbudowę lub ulepszenie',[1,2],()=>S.built.length<PADS.length],
  zach:['Podaj klientkom kawę, wodę lub czasopismo',[3,5,8],()=>has('wait')&&has('kuch')],zap:['Uzupełnij zapasy z zaplecza',[6,10,14],()=>has('back')],
  vip:['Obsłuż klientkę VIP',[1,2],()=>has('h1')],wlo:['Wykonaj zabiegi fryzjerskie',[3,5,7],()=>has('h1')],paz:['Wykonaj manicure',[4,6,9],()=>has('m2')]};
@@ -1492,7 +1493,7 @@ function quality(raw){if(raw>.25)return;if(warm<5){warm+=raw;return}slow+=(raw-s
 function size(){W=innerWidth;H=innerHeight;const P=devicePixelRatio||1;D=Math.min(2,P);GD=QL>3?Math.min(QS[4][0],P):Math.min(QS[QL][0],P);ren.setPixelRatio(GD);ren.setSize(W,H,false);ov.width=W*D;ov.height=H*D;cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let camW=16;function camera(dt){const a=W/H,vis=Math.max(10/a,a<1?13.5:13),dist=(zf+=((cine?.66:gwC?.7:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;let tx=hero.x-.6*YS,tz=hero.z-.6*YC;if(!playing){tx=0;tz=ROOM.rcp.z+(a<1?-1.8:-.4)}camW=vis;if(cine)pan=null;if(pan){tx=pan.x;tz=pan.z}else if(gwC&&!cine){tx=gwC.g.x;tz=gwC.g.z-.5}else if(przW&&przW.t>0&&playing&&przW.c.br){przW.t-=dt;tx=przW.c.x;tz=przW.c.z}else if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=panOn?1:1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.86,h=Math.cos(p)*dist;cam.position.set(cx+YS*h,Math.sin(p)*dist,cz+YC*h);cam.lookAt(cx,.5,cz);const e=(half+vis)*.72;seeSek(cx,cz,e,e*1.15);sun.position.set(cx-9,18,cz+1);sun.target.position.set(cx,0,cz)}
 let shown=-1,last=0,sv=0,hudT=0;
-const VER='G18',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
+const VER='G19',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const t_=performance.now();if(!playing&&last&&t_-last<500)return;const raw=last?Math.max(0,(t_-last)/1000):.016,dt=Math.min(2,raw);last=t_;if(playing)quality(raw);{const k=QS[QL][1];ren.shadowMap.autoUpdate=k===1;if(k>1&&fN++%k===0)ren.shadowMap.needsUpdate=true}if(playing||tA<.05)for(let q=dt;q>1e-4;q-=.04)update(Math.min(.04,q));camera(dt);hud(dt);paint();overlay(dt);diaUI(dt);if(playing)rozStep(dt);music();sv+=dt;if(sv>4){sv=0;if(playing)save()}}
 addEventListener('pagehide',()=>playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden){playing&&save();AC&&AC.suspend()}else AC&&AC.resume()});
 const rqs=on=>{$('rq').hidden=!on;$('go').hidden=on;$('reset').hidden=on};$('reset').onclick=()=>rqs(true);$('rqn').onclick=()=>rqs(false);
