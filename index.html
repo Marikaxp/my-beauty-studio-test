@@ -98,6 +98,8 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 
 #pickc button{background:#fff;color:var(--ink);border-radius:24px;padding:10px 10px 12px;display:grid;gap:7px;justify-items:center;box-shadow:0 8px 24px #55304255,inset 0 0 0 3px var(--blush)}
 #pickc i{width:100%;height:112px;border-radius:16px}#pickc b{font-size:18px;font-weight:800;line-height:1.15}#pickc span{font-size:14px}#pickc em{font-style:normal;font-weight:800;background:var(--mint);color:#fff;border-radius:14px;height:44px;width:100%;display:grid;place-items:center}
+#pickc button>img{grid-area:1/1}#pickc .cen{grid-area:1/1;align-self:end;justify-self:center;z-index:1;margin-bottom:4px;text-decoration:none;background:#FFFDF8;border:4px solid #7E1244;border-radius:22px;padding:5px 18px 7px;display:grid;justify-items:center;gap:1px;box-shadow:0 5px 0 #7E124455;color:#6B0F3C;font-weight:900;white-space:nowrap}#pickc .cen small{font-size:14px;line-height:1.1}#pickc .cen span{display:flex;align-items:center;gap:8px;font-size:26px;line-height:1}#pickc .cen img{width:auto;height:26px;aspect-ratio:auto;border-radius:0;object-fit:contain;max-height:none}#pickc .cen svg{width:28px;height:28px;color:#E8337F}#pickc .cen strong{font-size:40px;font-weight:900;color:#1C8A5A}
+@media(max-width:700px){#pickc button{grid-template-rows:1fr auto auto!important}#pickc button>img{grid-area:1/1/4/2}#pickc .cen{grid-area:1/2;align-self:center;margin-bottom:0;padding:3px 11px 5px;border-width:3px;border-radius:17px}#pickc .cen small{font-size:12px}#pickc .cen span{font-size:20px;gap:5px}#pickc .cen img{height:20px}#pickc .cen svg{width:22px;height:22px}#pickc .cen strong{font-size:31px}#pickc .dl{padding-inline:6px}#pickc .dl span{font-size:16px;gap:3px}#pickc .dl img{height:16px}#pickc .dl svg{width:17px}#pickc .dl strong{font-size:24px}#pickc button>b{grid-area:2/2}#pickc button>b span{font-size:16px!important}#pickc button>em{grid-area:3/2}}
 </style>
 <div id="pick" hidden role="dialog" aria-label="Wybór kolorystyki"><h2 id="pickn"></h2><p><span class="vipb" id="pickv"></span></p><p>Wybierz styl gabinetu</p><div id="pickc"></div></div>
 
@@ -207,7 +209,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 
 <script>
 window.lad=p=>{const b=document.getElementById('ladb');if(b)b.style.width=p+'%'};
-{const L=[['three.min.js',14],['dane-a.js?v=3a987511',45],['gra.js?v=b041dd15',80]];window.PAKI_ADR={a:'dane-a.js?v=3a987511',b:'dane-b.js?v=f0b0be7e'};try{const z=JSON.parse(localStorage.getItem('my-beauty-studio-g1')||'0');if(z&&(z.loc||(z.built||[]).length>2))L.splice(2,0,['dane-b.js?v=f0b0be7e',65])}catch(e){}
+{const L=[['three.min.js',14],['dane-a.js?v=3a987511',45],['gra.js?v=5f4426cd',80]];window.PAKI_ADR={a:'dane-a.js?v=3a987511',b:'dane-b.js?v=f0b0be7e'};try{const z=JSON.parse(localStorage.getItem('my-beauty-studio-g1')||'0');if(z&&(z.loc||(z.built||[]).length>2))L.splice(2,0,['dane-b.js?v=f0b0be7e',65])}catch(e){}
 const zle=()=>{const t=document.getElementById('ladt');t.textContent='Brak połączenia. Dotknij, aby spróbować ponownie.';t.parentNode.onclick=()=>location.reload()};
 const nast=i=>{if(i>=L.length)return;const e=document.createElement('script');e.src=L[i][0];e.onload=()=>nast(i+1);e.onerror=zle;lad(L[i][1]);document.body.append(e)};
 for(const[u]of L){const p=document.createElement('link');p.rel='preload';p.as='script';p.href=u;document.head.append(p)}
