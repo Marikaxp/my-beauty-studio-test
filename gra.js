@@ -22,7 +22,7 @@ const LOC=[
  {name:'Miejski loft',mul:4,cm:5,wall:'#F0E3D4',wall2:'#DFCCB6',deep:'#89674E',base:'#C5A483',acc:'#A17E5F',soft:'#F1E5D6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','tile','tile','tile','tile']},
  {name:'Nadmorskie spa',mul:16,cm:24,wall:'#B3E5D8',wall2:'#97D3C4',deep:'#278579',base:'#79CDB9',acc:'#2E9684',soft:'#D3F2E6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','tile','wood','tile']}];
 const KIND=[null,
- {id:'nail',r:'Manicure',name:'Manicure',price:10,unl:'Zdobienie premium'},
+ {id:'nail',r:'Manicure',name:'Manicure',price:12,unl:'Zdobienie premium'},
  {id:'hair',r:'Hair',name:'Fryzjerstwo',price:25,tw:1,unl:'Koloryzacja premium'},
  {id:'make',r:'Makeup',name:'Makijaż',price:60,unl:'Makijaż wieczorowy'},
  {id:'spa',r:'Massage',name:'Masaż',price:150,tw:1,unl:'Aromaterapia'},
@@ -66,7 +66,7 @@ const inR=(R_,q)=>[R_.x+q[0]*RS*R_.mx,R_.z+q[q.length-1]*RS];
 const PADS=[],PID={};
 /* kolejność rozbudowy: [id, koszt, wymagany zakup]. Na początku po jednym zakupie naraz */
 const ORDER=[['m1',0,''],['m2',30,'m1'],['w1',50,'m2'],['cln',80,'w1'],['h1',110,'cln'],['w2',130,'h1'],['rec',140,'w2'],['kuch',160,'rec'],['wc',180,'kuch'],['wait',200,'wc'],['l1',290,'wait'],['w3',380,'l1'],['m3',450,'w3'],['wn',520,'m3'],['k1',580,'wn'],['szat',670,'k1'],['h2',810,'szat'],['p1',1000,'h2'],['w4',1250,'p1'],['sup',1400,'w4'],['o1',1700,'sup'],['cafe',2000,'o1'],['bar',2450,'cafe'],['f1',3150,'bar'],['w5',3750,'f1'],['szt',4200,'w5'],['x1',5000,'szt'],['g1',6200,'x1'],['w6',7500,'g1'],['cl2',8500,'w6'],['sh',9900,'cl2'],['sa',11800,'sh'],['rec2',13800,'sa'],['ja',16300,'rec2']];
-const CREWN={rec:'Recepcjonistka',rec2:'Menedżerka',w1:'Stylistka',wn:'Druga stylistka',w2:'Fryzjerka',w3:'Wizażystka',w4:'Kosmetyczka',w5:'Druga kosmetyczka',w6:'Terapeutka SPA',bar:'Baristka',szt:'Szatniarka',cln:'Sprzątanie',cl2:'Sprzątanie',sup:'Pomoc zaplecza'};
+ORDER.forEach((o,i)=>{if(i>8){const q=o[1]*(1+.8*Math.pow((i-8)/(ORDER.length-9),.7)),z=q<1000?10:q<5000?50:100;o[1]=Math.round(q/z)*z}});const CREWN={rec:'Recepcjonistka',rec2:'Menedżerka',w1:'Stylistka',wn:'Druga stylistka',w2:'Fryzjerka',w3:'Wizażystka',w4:'Kosmetyczka',w5:'Druga kosmetyczka',w6:'Terapeutka SPA',bar:'Baristka',szt:'Szatniarka',cln:'Sprzątanie',cl2:'Sprzątanie',sup:'Pomoc zaplecza'};
 function makePads(){layRooms();PADS.length=0;for(const k in PID)delete PID[k];
  /* pola pracownic leżą pośrodku korytarza i holi, bo cały zespół pracuje w całym salonie */
  const mid={w1:ZF[2],cln:ZF[2],wn:ZF[2],sup:ZF[2],w2:-3.9,cl2:ZF[3],szt:3.9,w3:ZF[5],w4:ZF[6],w5:ZF[7],w6:ZF[8],bar:ROOM.cafe.pz};
@@ -76,7 +76,7 @@ function makePads(){layRooms();PADS.length=0;for(const k in PID)delete PID[k];
 /* gabinet widać dopiero po zakupie; wcześniej w holu, przy jego przyszłych drzwiach, pojawia się samo pole zakupu */
 const reqOK=(id,req)=>{const t=S.tip||{};return!!req&&has(req)&&(id!=='m2'||!!t.cl||S.loc>0)&&(id!=='w1'||S.loc>0||S.served>=(t.s2||0)+2)&&(id!=='m3'||has('m2'))&&(has(id)||lvl()>=(KLOD[id]||0))};
 /* gwiazdki: pomieszczenie 3, pracownica 2, gabinet VIP 3; poziom liczy się zawsze z tego, co stoi w salonie */
-const PROG=[0,20,46,72,96,112,124],KLOD={wait:2,l1:2,szat:2,p1:2,cafe:3,f1:3,g1:3,ja:4};
+const PROG=[0,26,50,74,96,112,124],KLOD={l1:2,szat:2,p1:2,cafe:3,f1:3,g1:3,ja:4};
 const gwN=()=>S.built.reduce((a,i)=>a+(i==='m1'?0:PLAN.some(q=>q[0]===i)?3:2),0)+3*Object.keys(S.rl).filter(k=>S.rl[k]>1).length,lvl=()=>{const g=gwN();let l=1;while(l<PROG.length&&g>=PROG[l])l++;return l};
 const glP=()=>{const o=ORDER.find(o=>!has(o[0])&&reqOK(o[0],o[2]));return o?o[0]:''};
 const isUp=q=>q[0]==='rcp'||has(q[0])||glP()===q[0];
@@ -84,7 +84,7 @@ const rowsN=()=>1+Math.max(1,...PLAN.filter(isUp).map(q=>q[3]));
 /* poziomy gabinetów odpowiadają wariantom z paczki */
 const STYL=[['Rose','Różowy'],['Mint','Turkusowy'],['Beige','Beżowy']],VIPP=.1;
 const BEZV=['rcp','back','wc','sh','wait','kuch','szat','cafe'],lvR=id=>BEZV.includes(id)?1:S.rl[id]||1,pR=id=>lvR(id)>1?1+(S.rv[id]||0):0,nVip=()=>Object.keys(rooms).filter(i=>lvR(i)>1).length;
-const vipC=id=>{const o=ORDER.find(o=>o[0]===id);return Math.round(Math.max(110,o?o[1]*1.15:150)*L().cm/10)*10};
+const vipC=id=>{const o=ORDER.find(o=>o[0]===id);return Math.round(Math.max(160,o?o[1]*1.4:150)*L().cm/10)*10};
 const UPS=[
  {id:'spd',n:'Szybkość właścicielki',d:'Szybsze poruszanie się po salonie',c:120,g:2.6},
  {id:'cap',n:'Pojemność rąk',d:'Więcej produktów i ręczników przenoszonych naraz',c:120,g:2.6},
@@ -902,7 +902,7 @@ function ulPads(){const zl=z=>SL.length&&z-1>SL[1][2],ch=id=>{dropPad(id);delete
  if(padM[id]&&(!ok||PID[id].cost!==c||!wol(PID[id].x,PID[id].z)))ch(id);if(!ok||padM[id])continue;const g=ULM.find(q=>wol(...q));if(g){PID[id]={id,t:'ul',u,cost:c,n,x:g[0],z:g[1]};putPad(PID[id])}}}
 /* pole ulepszenia: najtańszy gabinet do podniesienia poziomu, przy jego drzwiach */
 /* pole dodatkowe: tańsze z dwojga, gabinet VIP albo ulepszenie */
-function dodat(){if(has('rec')&&!S.up.spd&&!S.loc)return'ul';if(lvl()<2||!has('wait'))return'';const v=Object.values(rooms).filter(r=>r.id!=='rcp'&&!BEZV.includes(r.id)&&lvR(r.id)<2).map(r=>vipC(r.id)).sort((a,b)=>a-b)[0],u=ULP.map(q=>UPS.find(z=>z.id===q[0])).filter(U=>odU(U)&&S.up[U.id]<mxU(U)&&(U.id!=='stf'||has('wn'))).map(upC).sort((a,b)=>a-b)[0];return v===undefined?u===undefined?'':'ul':u===undefined||v<=u?'up':'ul'}
+function dodat(){if(has('rec')&&!S.up.spd&&!S.loc)return'ul';if(!has('wait'))return'';const v=Object.values(rooms).filter(r=>r.id!=='rcp'&&!BEZV.includes(r.id)&&lvR(r.id)<2).map(r=>vipC(r.id)).sort((a,b)=>a-b)[0],u=ULP.map(q=>UPS.find(z=>z.id===q[0])).filter(U=>odU(U)&&S.up[U.id]<mxU(U)&&(U.id!=='stf'||has('wn'))).map(upC).sort((a,b)=>a-b)[0];return v===undefined?u===undefined?'':'ul':u===undefined||v<=u?'up':'ul'}
 const VPX=1.02;function upPad(){if(dodP!=='up'||S.lvp)return null;const o=Object.values(rooms).filter(r=>r.id!=='rcp'&&!BEZV.includes(r.id)&&lvR(r.id)<2&&!PADS.some(q=>padM[q.id]&&Math.hypot(q.x-r.R_.px,q.z-r.R_.pz)<1.95)).sort((a,b)=>vipC(a.id)-vipC(b.id))[0];return o?{id:'v_'+o.id,t:'up',rm:o.id,k:o.k,cost:vipC(o.id)/L().cm,n:KIND[o.k].name+' VIP',x:o.R_.dx-o.R_.ds*VPX,z:o.R_.pz}:null}
 function putPad(p){const c=document.createElement('canvas');c.width=c.height=512;const m=new T.Mesh(new T.PlaneGeometry(PSZ,PSZ),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));m.material.map.anisotropy=4;m.rotation.set(-PI/2,0,0);m.position.set(p.x,.07,p.z);m.renderOrder=2;m.cx=c.getContext('2d');m.pop=0;padM[p.id]=m;world.add(m);drawPad(p)}
 const dropPad=id=>{world.remove(padM[id]);{const k=padM[id].ik;k.geometry.dispose();k.material.map.dispose();k.material.dispose()}padM[id].material.map.dispose();delete padM[id]};
@@ -1406,10 +1406,10 @@ $('go').onclick=()=>{own();initA();playing=true;$('start').hidden=true;$('hud').
 /* ───────── ROZWÓJ: zadania dnia, żetony, szkolenia, ogród, mapa salonów, zapis w chmurze ───────── */
 let dzisT='';const dzis=()=>{if(dzisT)return dzisT;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* rodzaje zadań: [treść, liczby, warunek] */
-const ZAD={obs:['Obsłuż klientki',[8,12,16,20],()=>1],spr:['Posprzątaj stanowiska',[10,15,20],()=>1],nap:['Zbierz napiwki',[2,3,4],()=>1],
- pie:['Odbierz pieniądze z kasy',[4,6,8],()=>1],kup:['Kup rozbudowę lub ulepszenie',[1,2],()=>S.built.length<PADS.length],
- zach:['Podaj klientkom kawę, wodę lub czasopismo',[3,5,8],()=>has('wait')&&has('kuch')],zap:['Uzupełnij zapasy z zaplecza',[6,10,14],()=>has('back')],
- vip:['Obsłuż klientkę VIP',[1,2],()=>has('h1')],wlo:['Wykonaj zabiegi fryzjerskie',[3,5,7],()=>has('h1')],paz:['Wykonaj manicure',[4,6,9],()=>has('m2')]};
+const ZAD={obs:['Obsłuż klientki',[20,25,30,35],()=>1],spr:['Posprzątaj stanowiska',[20,25,30],()=>1],nap:['Zbierz napiwki',[2,3,4],()=>1],
+ pie:['Odbierz pieniądze z kasy',[10,12,15],()=>1],kup:['Kup rozbudowę lub ulepszenie',[3,4],()=>S.built.length<PADS.length],
+ zach:['Podaj klientkom kawę, wodę lub czasopismo',[3,5,8],()=>has('wait')&&has('kuch')],zap:['Uzupełnij zapasy z zaplecza',[10,12,15],()=>has('back')],
+ vip:['Obsłuż klientkę VIP',[1,2],()=>has('h1')],wlo:['Wykonaj zabiegi fryzjerskie',[6,8,10],()=>has('h1')],paz:['Wykonaj manicure',[8,10,12],()=>has('m2')]};
 const GIFT=[2,2,3,3,4,4,8],TRC=[4,7,11,16,22],ZIK=n=>'<i class="zt"></i>'+n;
 function nowyDzien(){const d=dzis();S.zet=S.zet||0;if(S.dz&&S.dz.d>=d)return;const l=Object.keys(ZAD).filter(k=>ZAD[k][2]()),z=[];l.splice(l.indexOf('obs'),1);z.push('obs');while(z.length<4&&l.length)z.push(l.splice(R()*l.length|0,1)[0]);
  S.dz={d,b:0,g:0,z:z.map((t,i)=>{const L_=ZAD[t][1],q=Math.min(L_.length-1,R()*Math.min(L_.length,1+S.built.length/6)|0);return{t,m:L_[q],n:0,w:3+i,o:0}})}}
@@ -1545,7 +1545,7 @@ function quality(raw){if(raw>.25)return;if(warm<5){warm+=raw;return}slow+=(raw-s
 function size(){W=innerWidth;H=innerHeight;const P=devicePixelRatio||1;D=Math.min(2,P);GD=QL>3?Math.min(QS[4][0],P):Math.min(QS[QL][0],P);ren.setPixelRatio(GD);ren.setSize(W,H,false);ov.width=W*D;ov.height=H*D;cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let camW=16;function camera(dt){const a=W/H,vis=Math.max(10/a,a<1?13.5:13),dist=(zf+=((cine?.66:gwC?.7:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;let tx=hero.x-.6*YS,tz=hero.z-.6*YC;if(!playing){tx=0;tz=ROOM.rcp.z+(a<1?-1.8:-.4)}camW=vis;if(cine)pan=null;if(pan){tx=pan.x;tz=pan.z}else if(gwC&&!cine){tx=gwC.g.x;tz=gwC.g.z-.5}else if(przW&&przW.t>0&&playing&&przW.c.br){przW.t-=dt;tx=przW.c.x;tz=przW.c.z}else if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=panOn?1:1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.86,h=Math.cos(p)*dist;cam.position.set(cx+YS*h,Math.sin(p)*dist,cz+YC*h);cam.lookAt(cx,.5,cz);const e=(half+vis)*.72;seeSek(cx,cz,e,e*1.15);sun.position.set(cx-9,18,cz+1);sun.target.position.set(cx,0,cz)}
 let shown=-1,last=0,sv=0,hudT=0;
-const VER='G20',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
+const VER='G21',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<2&&vipC(i)<=S.money))?'block':'none'}}
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const t_=performance.now();if(!playing&&last&&t_-last<500)return;const raw=last?Math.max(0,(t_-last)/1000):.016,dt=Math.min(2,raw);last=t_;if(playing)quality(raw);{const k=QS[QL][1];ren.shadowMap.autoUpdate=k===1;if(k>1&&fN++%k===0)ren.shadowMap.needsUpdate=true}if(playing||tA<.05)for(let q=dt;q>1e-4;q-=.04)update(Math.min(.04,q));camera(dt);hud(dt);paint();overlay(dt);diaUI(dt);if(playing)rozStep(dt);music();sv+=dt;if(sv>4){sv=0;if(playing)save()}}
 addEventListener('pagehide',()=>playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden){playing&&save();AC&&AC.suspend()}else AC&&AC.resume()});
 const rqs=on=>{$('rq').hidden=!on;$('go').hidden=on;$('reset').hidden=on};$('reset').onclick=()=>rqs(true);$('rqn').onclick=()=>rqs(false);
