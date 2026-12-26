@@ -2,10 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>My Beauty Studio</title><link rel="manifest" href="manifest.webmanifest?v=5"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5"><link rel="icon" type="image/png" href="ikona-192.png?v=5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Beauty Studio"><meta name="theme-color" content="#F7C6D9"><meta name="robots" content="noindex">
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),3000))</script><title>My Beauty Studio</title><link rel="manifest" href="manifest.webmanifest?v=5"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5"><link rel="icon" type="image/png" href="ikona-192.png?v=5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Beauty Studio"><meta name="theme-color" content="#F7C6D9"><meta name="robots" content="noindex">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="preload" as="image" href="ekran-startowy.webp" fetchpriority="high"><link rel="preload" as="image" href="logo-gry.webp"><script>{let k;window.czcP=new Promise(r=>k=r);window.czcK=k}</script><link media="print" onload="this.media='all';czcK()" onerror="czcK()" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="wlascicielka2.webp"><link rel="preload" as="image" href="ekran-startowy.webp" fetchpriority="high"><link rel="preload" as="image" href="logo-gry.webp"><script>{let k;window.czcP=new Promise(r=>k=r);window.czcK=k}</script><link media="print" onload="this.media='all';czcK()" onerror="czcK()" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#613446;--pink:#C94A82;--deep:#AD396F;--blush:#FDE2EE;--gold:#F6B643;--mint:#2E9684}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -61,7 +61,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 #diab{position:fixed;left:0;top:0;border:3px solid var(--out);border-radius:18px;background:#6FD0F5;color:#23405A;font:900 16px Nunito,sans-serif;padding:9px 14px;box-shadow:0 4px 0 var(--out);white-space:nowrap;z-index:3}#diab .dm{vertical-align:-3px;margin:0 3px 0 4px;background:linear-gradient(135deg,#fff 0 34%,#D6F6FF 34% 66%,#9BDcf7 66%)}#diab.nie{background:#D9CFD6;color:#7A6A74}
 .gw{position:fixed;left:-20px;top:-20px;width:40px;height:40px;pointer-events:none;z-index:6}.gw svg{width:100%;height:100%}
 #aw{position:fixed;left:50%;top:24%;transform:translateX(-50%);width:min(320px,calc(100vw - 48px));background:#FFF6E3;border:4px solid var(--out);border-radius:26px;box-shadow:0 6px 0 var(--out);text-align:center;padding:62px 18px 16px;color:var(--ink);z-index:5;animation:awi .45s cubic-bezier(.2,1.5,.4,1)}@keyframes awi{from{transform:translateX(-50%) scale(.4);opacity:0}}#aw[hidden]{display:none}.awg{position:absolute;left:50%;top:-52px;width:112px;height:112px;margin-left:-56px}.awg svg{width:100%;height:100%}.awg b{position:absolute;inset:6px 0 0;display:grid;place-items:center;font:400 36px 'Titan One',Nunito;color:var(--out)}#aw h3{font:400 27px 'Titan One',Nunito;margin:0 0 6px}#aw p{margin:4px 0;font-weight:800;font-size:15.5px}#aw .nw{color:#C4256A}
-#panel{position:relative}#por{position:absolute;left:14px;bottom:calc(100% - 6px);height:min(150px,20vh);pointer-events:none}#hint{display:flex;align-items:center;gap:10px}#hint:not(:empty)::before{content:'';flex:none;width:46px;height:46px;margin:-3px 0 -3px -10px;border-radius:50%;border:3px solid var(--out);background:#7FD8D2 url(portret.svg) 50% 12%/112% no-repeat}#panel{border:4px solid var(--out);border-bottom:0;background:#FFF1E6}#panel h2{font-family:'Titan One',Nunito,sans-serif;font-weight:400}.row{border:3px solid var(--out)}.buy{border:3px solid var(--out);box-shadow:0 3px 0 var(--out);height:50px;background:#35B59F}.buy:disabled{border-color:#b99aa9}
+#panel{position:relative}#por{position:absolute;left:14px;bottom:calc(100% - 6px);height:min(150px,20vh);pointer-events:none}#hint{display:flex;align-items:center;gap:10px}#hint:not(:empty)::before{content:'';flex:none;width:46px;height:46px;margin:-3px 0 -3px -10px;border-radius:50%;border:3px solid var(--out);background:#7FD8D2 url(portret.webp) 50% 12%/112% no-repeat}#panel{border:4px solid var(--out);border-bottom:0;background:#FFF1E6}#panel h2{font-family:'Titan One',Nunito,sans-serif;font-weight:400}.row{border:3px solid var(--out)}.buy{border:3px solid var(--out);box-shadow:0 3px 0 var(--out);height:50px;background:#35B59F}.buy:disabled{border-color:#b99aa9}
 #pickc button{border:4px solid var(--out);box-shadow:0 5px 0 var(--out)}
 </style>
 <style>
@@ -86,7 +86,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 #tps{justify-content:center;margin:0}#tps span{font-weight:800;font-size:14px}#tps button{padding:0 14px}.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}
 </style>
 <div id="sheet" hidden><div id="panel" role="dialog" aria-label="Ulepszenia">
-  <img id="por" src="portret.svg" alt="Właścicielka salonu"><header><h2>Zarządzanie salonem</h2><button class="sq" id="close" aria-label="Zamknij"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg></button></header>
+  <img id="por" src="portret.webp" alt="Właścicielka salonu"><header><h2>Zarządzanie salonem</h2><button class="sq" id="close" aria-label="Zamknij"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg></button></header>
   <div id="tabs"></div><div id="list"></div><div class="sw cv" id="tps"></div><p id="ver" style="margin:6px 4px 0;font-size:12.5px;text-align:center;color:#8d6476"></p>
 </div></div>
 
@@ -158,7 +158,7 @@ svg.i{width:24px;height:24px;fill:currentColor;flex:none}
 
 <script>
 window.lad=p=>{const b=document.getElementById('ladb');if(b)b.style.width=p+'%'};
-{const L=[['three.min.js',14],['modele.js?v=G7',55],['gra.js?v=G17',85]];
+{const L=[['three.min.js',14],['dane-a.js?v=dc617ba2',45],['gra.js?v=0a4a1995',80]];window.PAKI_ADR={a:'dane-a.js?v=dc617ba2',b:'dane-b.js?v=33b7bdee'};try{const z=JSON.parse(localStorage.getItem('my-beauty-studio-g1')||'0');if(z&&(z.loc||(z.built||[]).length>2))L.splice(2,0,['dane-b.js?v=33b7bdee',65])}catch(e){}
 const zle=()=>{const t=document.getElementById('ladt');t.textContent='Brak połączenia. Dotknij, aby spróbować ponownie.';t.parentNode.onclick=()=>location.reload()};
 const nast=i=>{if(i>=L.length)return;const e=document.createElement('script');e.src=L[i][0];e.onload=()=>nast(i+1);e.onerror=zle;lad(L[i][1]);document.body.append(e)};
 for(const[u]of L){const p=document.createElement('link');p.rel='preload';p.as='script';p.href=u;document.head.append(p)}
