@@ -240,3 +240,9 @@ button:focus-visible{outline:3px solid #68cabb;outline-offset:3px}
  .sal .salimg{width:88px}
 }
 @media (max-width:340px){#hud,#hud.g1,#hud:not(.g1){gap:4px!important}#hud .sq,#hud #shop{width:32px;height:32px;font-size:24px}#hud #btns{gap:4px}#hud .pill{min-width:58px;font-size:12px}#hud #goal b#sname{font-size:9px}#hud #goal{padding-left:34px!important}#hud #lvb{width:31px!important;height:31px!important;top:5px!important}.sal .salimg{width:68px}}
+
+/* I3.1 — crisp, readable HUD controls at phone scale */
+#hud .sq .hud-glyph{display:block;width:27px;height:27px;flex:none;color:#fff;filter:drop-shadow(0 1.5px 0 #A6245D60)}
+#hud .sq .hud-glyph path{stroke-linejoin:round}
+@media (max-width:480px){#hud .sq .hud-glyph{width:24px;height:24px}}
+@media (max-width:340px){#hud .sq .hud-glyph{width:21px;height:21px}}
