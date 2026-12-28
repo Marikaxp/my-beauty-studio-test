@@ -950,7 +950,7 @@ function drawPad(p){
  if(!m.ik){
   const c2=document.createElement('canvas');c2.width=c2.height=256;const y=c2.getContext('2d'),nk=p.t==='up'&&p.lv>2||zone?'crown':padIc(p);
   if(!ikR(y,nk==='czysc'||nk==='broom'?'spray':nk,128,128,252)){y.fillStyle=accent;y.translate(128,128);y.scale(8,8);y.translate(-12,-12);icon(y,nk)}
-  m.ik=new T.Mesh(new T.PlaneGeometry(PSZ*.43,PSZ*.43),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2),transparent:true,depthWrite:false}));m.ik.material.map.anisotropy=4;m.ik.position.set(0,.282*PSZ,.012);m.ik.renderOrder=3;m.add(m.ik);
+  m.ik=new T.Mesh(new T.PlaneGeometry(PSZ*.36,PSZ*.36),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2),transparent:true,depthWrite:false}));m.ik.material.map.anisotropy=4;m.ik.position.set(0,.245*PSZ,.012);m.ik.renderOrder=3;m.add(m.ik);
  }
  x.clearRect(0,0,512,512);
  RR(x,19,25,474,474,62);x.fillStyle='rgba(99,55,34,.22)';x.fill();
