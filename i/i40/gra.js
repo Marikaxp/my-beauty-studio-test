@@ -23,11 +23,11 @@ function cleanSpark(ctx,cx,cy,size){
 }
 const IKN={"album": 0, "bell": 1, "brow": 2, "bub": 3, "but": 4, "coat": 5, "crown": 6, "cup": 7, "cut": 8, "czysc": 62, "diament": 10, "drop": 11, "flower": 12, "foot": 13, "girl": 14, "glosnik": 15, "glosnik0": 16, "grow": 17, "hair": 18, "heart": 19, "iks": 20, "jac": 21, "kit": 22, "klucz": 23, "kosz": 24, "lamp": 25, "lash": 26, "lock": 27, "mag": 28, "make": 29, "mapa": 30, "mask": 31, "meal": 32, "money": 33, "nail": 34, "napiwek": 35, "ogrod": 36, "opinie": 37, "plus": 38, "podo": 39, "prezent": 40, "puchar": 41, "rolka": 42, "roll": 43, "sauna": 44, "sezon": 45, "show": 46, "sklep": 47, "skrzynia": 48, "sofa": 49, "spa": 50, "star": 51, "time": 52, "towel": 53, "tube": 54, "wax": 55, "wc": 56, "wipe": 57, "woda": 58, "zadania": 59, "zespol": 60, "zeton": 61, "back": 63, "jar": 55, "spray": 9, "dryer": 18, "broom": 62},IKW=8,ikS=window.ikS,IKO=(n,c='')=>{if(n==='czysc'||n==='broom')return '<i class="ik spark3 '+c+'"><b></b><b></b><b></b></i>';const i=IKN[n]??IKN.star;return'<i class="ik'+(c?' '+c:'')+'" style="background-position:'+(i%8)/7*100+'% '+(i/8|0)/(IKW-1)*100+'%"></i>'},ikR=(x,n,cx,cy,q)=>{if(n==='czysc'||n==='broom')return cleanSpark(x,cx,cy,q);const i=IKN[n];if(i==null||!ikS.width)return false;x.drawImage(ikS,i%8*160,(i/8|0)*160,160,160,cx-q/2,cy-q/2,q,q);return true};
 const FT='"Paytone One"',FC='"Baloo 2"';
-const fmt=n=>{n=Math.floor(n);return n<10000?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace('.',',')+' tys.':(n/1e6).toFixed(1).replace('.',',')+' mln'};
+const fmt=n=>{n=Math.floor(n);return n<10000?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0).replace('.0','').replace('.',',')+' tys.':(n/1e6).toFixed(1).replace('.0','').replace('.',',')+' mln'};
 
 /* ───────── DANE GRY: ceny, zabiegi, kolejność rozbudowy ───────── */
 const LOC=[
- {name:'Różany zakątek',mul:1,cm:1,wall:'#F5B1D0',wall2:'#ECA2BF',deep:'#AD396F',base:'#EF91BB',acc:'#C94A82',soft:'#FAD4E5',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','wood','tile','wood']},
+ {name:'Różany zakątek',get mul(){return MNO[S.loc?0:phaseSalon()-1]},cm:1,wall:'#F5B1D0',wall2:'#ECA2BF',deep:'#AD396F',base:'#EF91BB',acc:'#C94A82',soft:'#FAD4E5',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','wood','tile','wood']},
  {name:'Miejski loft',mul:4,cm:5,wall:'#F0E3D4',wall2:'#DFCCB6',deep:'#89674E',base:'#C5A483',acc:'#A17E5F',soft:'#F1E5D6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','tile','tile','tile','tile']},
  {name:'Nadmorskie spa',mul:16,cm:24,wall:'#B3E5D8',wall2:'#97D3C4',deep:'#278579',base:'#79CDB9',acc:'#2E9684',soft:'#D3F2E6',ground:'#A9D39A',tree:'#68BC81',leaf:'#4DAD77',floors:['tile','wood','tile','wood','tile']}];
 const KIND=[null,
@@ -140,17 +140,18 @@ const STAGEGRID=[
 const SGATE=[[0,-11.1,0],[-7.75,-17.75,-Math.PI/2],[-15.5,-11.1,Math.PI],[-15.5,-.9,Math.PI],[7.75,-17.75,Math.PI/2],[15.5,-11.1,Math.PI],[15.5,-.9,Math.PI],null];
 const SCLEAN=[[0,-4.9],[0,-17.75],[-15.5,-17.75],[-15.5,-4.9],[-15.5,5.6],[15.5,-17.75],[15.5,-4.9],[15.5,5.6]];
 let SREQ=[];
+const MNO=[1,2,4,8,12,18,26,36],okr=n=>{if(n<1000)return Math.round(n);const p=Math.pow(10,Math.floor(Math.log10(n))-1);return Math.round(n/p)*p};
 function configSalon(){
  if(S.loc!==0){({PLAN,STN,STF,CLZ,TEAM,SEQ,UPC,ORDER,CREWN,PROG,KLOD,LVK,BEZV}=OLDPLAN);return}
  PLAN=[['rcp',17,0,0],['back',16,0,0],['wait',15,-1,0],['szat',19,1,0]];STN=['','Różany zakątek','Tylne gabinety','Lewe skrzydło, tył','Lewe skrzydło, środek','Lewe skrzydło, przód','Prawe skrzydło, tył','Prawe skrzydło, środek','Prawe skrzydło, przód'];
- STF={back:1,szat:3,wait:4};CLZ={};TEAM={};SEQ=[];UPC={};CREWN={rec:'Recepcjonistka',rec2:'Druga recepcjonistka',rec3:'Trzecia recepcjonistka',sup:'Zaopatrzeniowiec',sup2:'Drugi zaopatrzeniowiec',sup3:'Trzeci zaopatrzeniowiec',szt:'Szatniarka'};PROG=Array.from({length:9},(_,i)=>i*29);KLOD={};LVK=[0,0,350,650,950,1250,1600,2000,2600,3200];BEZV=['rcp','back','wait','szat'];SREQ=[];
+ STF={back:1,szat:3,wait:4};CLZ={};TEAM={};SEQ=[];UPC={};CREWN={rec:'Recepcjonistka',rec2:'Druga recepcjonistka',rec3:'Trzecia recepcjonistka',sup:'Zaopatrzeniowiec',sup2:'Drugi zaopatrzeniowiec',sup3:'Trzeci zaopatrzeniowiec',szt:'Szatniarka'};PROG=Array.from({length:9},(_,i)=>i*29);KLOD={};LVK=[0,0,350,650,950,1250,1600,2000,2600,3200].map((v,l)=>okr(v*MNO[Math.min(7,Math.max(0,l-1))])||0);BEZV=['rcp','back','wait','szat'];SREQ=[];
  for(let i=0;i<8;i++){
   const n=i+1,g=STAGEGRID[i],base=i*180,cln=i?'cl'+n:'cln',workers=i?['n'+n+'a','n'+n+'b','f'+n]:['w1','wn','w2'];
-  g.forEach(([m_,e_,id,k])=>{PLAN.push([id,k,e_,n]);STF[id]=n;if(k===13)BEZV.push(id);else UPC[id]=[Math.round(110+base+(k===2?40:0)),Math.round(280+base*1.35+(k===2?25:0))]});
+  g.forEach(([m_,e_,id,k])=>{PLAN.push([id,k,e_,n]);STF[id]=n;if(k===13)BEZV.push(id);else UPC[id]=[okr((110+base+(k===2?40:0))*MNO[i]),okr((280+base*1.35+(k===2?25:0))*MNO[i])]});
   CLZ[cln]=n;CREWN[cln]='Osoba sprzątająca';workers.forEach((w,j)=>{TEAM[w]=[g[j][2]];CREWN[w]=j===2?'Fryzjerka':'Stylistka'});
   const [m1,m2,h,wc]=g.map(r=>r[2]),prev=n>1?'z'+n:'',r=[];
-  const add=(id,cost,req)=>{SEQ.push([id,cost,req]);r.push(id)};
-  if(n>1){KLOD[prev]=n;SEQ.push([prev,200+base,SREQ[i-1].join(' ')])}
+  const add=(id,cost,req)=>{SEQ.push([id,okr(cost*MNO[i]),req]);r.push(id)};
+  if(n>1){KLOD[prev]=n;SEQ.push([prev,okr((200+base)*MNO[i-1]),SREQ[i-1].join(' ')])}
   add(m1,n===1?0:45+base,prev);add(m2,30+base,m1);add(h,50+base,m2);add(cln,80+base,h);add(wc,90+base,cln);
   if(n===1){add('sup',120,wc);add('rec',140,'sup '+workers[0]);SEQ.push(['!u:spd*1',0,'rec'])}
   if(n===2)add('rec2',540,workers[2]);
@@ -1701,16 +1702,16 @@ for(const [id,k,out] of [['musicVolume','musicVol','musicValue'],['sfxVolume','s
 $('shop').onclick=()=>{$('settingsOverlay').hidden=true;panel();$('sheet').hidden=false};
 const closeCash=()=>{$('cashOverlay').hidden=true;$('cashPlus').focus({preventScroll:true})};
 /* wielkość pakietu rośnie z poziomem salonu; premię liczymy zawsze względem najmniejszego pakietu */
-const PAK_B=[2300,2300,6200,9900,13700,16600,19000,24000,26000],PAK_C=[4.99,9.99,19.99,39.99,79.99,149.99],PAK_K=[.15,.35,.8,1.8,4,8.5],
+const PAK_B=[2300,2300,6200,9900,13700,16600,19000,24000,26000],PAK_C=[9.99,24.99,39.99,69.99,99.99,149.99],PAK_K=[.3,.85,1.5,3,5,9],
  ladnie=n=>{const p=Math.pow(10,Math.max(1,Math.floor(Math.log10(n))-1));return Math.round(n/p)*p},pakB=()=>PAK_B[Math.min(8,lvl())]*(L().mul||1),pakIle=i=>ladnie(pakB()*PAK_K[i]),
- startIle=()=>ladnie(pakB()*.75),zl=c=>c.toFixed(2).replace('.',',')+' zł',dzien=()=>new Date().toLocaleDateString('sv'),
+ startIle=()=>ladnie(pakB()*.9),zl=c=>c.toFixed(2).replace('.',',')+' zł',dzien=()=>new Date().toLocaleDateString('sv'),
  celGracza=()=>{let b=null,d=1e9;for(const id in padM){const p=PID[id];if(!p)continue;const br=costOf(p)-(S.paid[id]||0)-S.money,q=Math.hypot(p.x-hero.x,p.z-hero.z);if(br>0&&q<d){d=q;b={n:p.t==='up'?KIND[p.k].name+', poziom '+p.lv:p.n,br:Math.ceil(br),all:costOf(p)}}}return b};
 function sklepUI(kom){
- const cel=celGracza(),ile=PAK_C.map((_,i)=>pakIle(i)),baza=ile[0]/PAK_C[0],wys=cel?ile.findIndex(n=>n>=cel.br):-1,st=startIle(),raz=Math.floor(st/ile[1]*10)/10;
+ const cel=celGracza(),ile=PAK_C.map((_,i)=>pakIle(i)),baza=ile[0]/PAK_C[0],wys=cel?ile.findIndex(n=>n>=cel.br):-1,st=startIle(),raz=Math.floor(st/14.99/baza*10)/10;
  const kafel=(c,i)=>{const pr=Math.floor((ile[i]/c/baza-1)*20)*5,et=i===2?'Polecany':i===5?'Najlepsza cena':'';
   return`<button class="pk${i===2?' pol':i===5?' naj':''}" data-pk="${i}">${et?`<em>${et}</em>`:''}<i class="pko" style="background-position:${i*20}% 0"></i><b>${fmt(ile[i])}</b><small>${pr>=5?`+${pr}% gotówki`:'&nbsp;'}</small>${i===wys?`<u>Wystarczy na cel</u>`:''}<span class="pkc">${zl(c)}</span></button>`};
  $('sklT').innerHTML=(cel?`<div class="skc">${IKO('klucz')}<div><b>${cel.n}</b><span>Brakuje ${fmt(cel.br)} gotówki</span><i class="skp"><i style="width:${Math.max(4,Math.round(100-cel.br/cel.all*100))}%"></i></i></div></div>`:'')
- +`<button class="sks" data-pk="s"><img src="portret.webp" alt=""><div><strong>Pakiet na start</strong><ul><li>${IKO('money')}<b>${fmt(st)}</b></li><li>${IKO('but')}<b>Szybszy krok</b></li><li>${IKO('towel')}<b>Większy udźwig</b></li></ul><small>${String(raz).replace('.',',')}× więcej gotówki niż w zwykłym pakiecie za tę cenę</small><span class="pkc">${zl(9.99)}</span></div><em>Jednorazowo</em></button>`
+ +`<button class="sks" data-pk="s"><img src="portret.webp" alt=""><div><strong>Pakiet na start</strong><ul><li>${IKO('money')}<b>${fmt(st)}</b></li><li>${IKO('but')}<b>Szybszy krok</b></li><li>${IKO('towel')}<b>Większy udźwig</b></li></ul><small>${String(raz).replace('.',',')}× więcej gotówki niż w najmniejszym pakiecie w przeliczeniu na cenę</small><span class="pkc">${zl(14.99)}</span></div><em>Jednorazowo</em></button>`
  +`<div class="pks">${PAK_C.map(kafel).join('')}</div>`
  +`<div class="skg">${IKO('prezent')}<div><b>Codzienne prezenty</b><span>${prMoz()?'Prezent czeka na odbiór':'Następny prezent jutro'}</span></div><button class="pkc" id="sklP">Zobacz</button></div>`
  +`<p class="skk${kom?' on':''}" role="status">${kom||'Pakiety można kupić także później. Zakupy nie są potrzebne do ukończenia gry.'}</p>`;
@@ -1784,11 +1785,12 @@ function klikQ(q){const[a,b]=q.split(':'),d=S.dz;if(a==='x'){$('okn').hidden=tru
  sfx('coin');save();kropki();okno(okRo)}
 let nieT=0;
 /* po powrocie do gry: zarobek z czasu nieobecności */
-/* ── codzienne prezenty: opuszczony dzień nie cofa kalendarza, a jeden dzień przerwy nie zrywa serii */
-const PRD=[.03,.04,.05,.07,.09,.12,.3],PRC=[[5,.01],[15,.02],[30,.03],[60,.05]],PRI=[0,0,1,1,2,3,4],
+/* ── codzienne prezenty: opuszczony dzień nie cofa kalendarza, seria zamarza na 3 dni nieobecności, potem kalendarz rusza od nowa */
+const PRD=[.05,.06,.08,.1,.13,.17,.3],PRC=[[5,.02],[15,.03],[30,.05],[60,.08]],MROZ=3,PRI=[0,0,1,2,3,5,4],
  dniOd=(a,b)=>Math.round((Date.parse(b+'T12:00')-Date.parse(a+'T12:00'))/864e5),prS=()=>S.pr||(S.pr={i:0,d:'',s:0}),
  prDzis=()=>{const p=prS();return!p.d||dniOd(p.d,dzien())>0},
- prSeria=()=>{const p=prS();if(!prDzis())return p.s;const n=p.d?dniOd(p.d,dzien()):99;return n<=2?p.s+1:1},
+ prSeria=()=>{const p=prS();if(!prDzis())return p.s;return prBrak()>MROZ?1:p.s+1},
+ prBrak=()=>{const p=prS();return p.d?Math.max(0,dniOd(p.d,dzien())-1):0},prNr=()=>prBrak()>MROZ?0:prS().i%7,
  prBon=s=>Math.min(100,(s-1)*5),prIle=(i,s=prSeria())=>ladnie(pakB()*PRD[i]*(1+prBon(s)/100)),
  prCzas=()=>{if(!S.pc||S.pc.d!==dzien())S.pc={d:dzien(),s:0,o:0};return S.pc},prCz=k=>ladnie(pakB()*PRC[k][1]),
  prMoz=()=>{const c=prCzas();return(prDzis()?1:0)+PRC.filter((q,k)=>k>=c.o&&c.s>=q[0]*60).length},
@@ -1797,20 +1799,21 @@ let prWid='',prT=0,prK='';
 const prKl=()=>{const c=prCzas();return dzien()+c.o+'|'+(c.s/60|0)};
 function prezUI(){const e=$('prezB');if(!e)return;const n=prMoz();e.hidden=!playing||S.served<3;e.dataset.n=n||'';e.classList.toggle('jest',n>0)}
 function oknoP(kom){
- okRo='pre';const p=prS(),mozna=prDzis(),s=prSeria(),akt=p.i%7,by=mozna?akt:(akt+6)%7,c=prCzas(),min=c.s/60,
+ okRo='pre';const p=prS(),mozna=prDzis(),s=prSeria(),akt=prNr(),brak=mozna?prBrak():0,by=mozna?akt:(akt+6)%7,c=prCzas(),min=c.s/60,
   kar=i=>{const od=mozna?i<akt:i<=by,dz=mozna&&i===akt,m=i===6?5:0;
-   return`<div class="prd${od?' od':''}${dz?' dz':''}${i===6?' sk':''}"><small>${dz?'Dziś':'Dzień '+(i+1)}</small><i class="pko" style="background-position:${PRI[i]*20}% 0"></i><b>${od?'Odebrany':fmt(prIle(i,s+(mozna?i-akt:i-by)))}</b>${TG()||od?'':`<u>${ZIK(GIFT[i])}${m?DIK_(3):''}</u>`}${od?'<em>✓</em>':''}</div>`};
- const nast=PRC.findIndex((q,k)=>k>=c.o&&min<q[0]),pol=(()=>{let x=0,l=0;for(let k=0;k<4;k++){const g=PRC[k][0];if(min>=g){x=(k+1)*25;l=g}else{x+=25*(min-l)/(g-l);break}}return Math.min(100,x)})();
+   const ob=`<i class="pko" style="background-position:${PRI[i]*20}% 0"></i>`;
+   return`<div class="prd${od?' od':''}${dz?' dz':''}${i===6?' sk':''}"><small>${dz?'Dziś':'Dzień '+(i+1)}${i===6?': nagroda tygodnia':''}</small><div class="pri${i===1?' dwa':''}">${ob}${i===1?ob:''}${od?'<em>✓</em>':''}</div><div class="prw"><b>${od?'Odebrany':IKO('money')+fmt(prIle(i,s+(mozna?i-akt:i-by)))}</b>${TG()||od?'':`<u>${ZIK(GIFT[i])}${m?DIK_(3):''}</u>`}</div></div>`};
+ const nast=PRC.findIndex((q,k)=>k>=c.o&&min<q[0]),pol=(()=>{let x=0,l=0;for(let k=0;k<4;k++){const g=PRC[k][0];const w=k?200/7:100/7;if(min>=g){x+=w;l=g}else{x+=w*(min-l)/(g-l);break}}return Math.min(100,x)})();
  $('oknT').innerHTML=`<header><h2>Codzienne prezenty</h2><button class="sq" data-q="x" aria-label="Zamknij">×</button></header><div class="lst prL">
-  <div class="prs">${IKO('heart')}<div><b>Seria: ${dniT(s)}</b><span>${prBon(s)?`Prezenty większe o ${prBon(s)}%`:'Każdy kolejny dzień zwiększa prezenty o 5%'}</span></div></div>
+  <div class="prs">${IKO('heart')}<div><b>Seria: ${dniT(s)}</b><span>${brak>MROZ?'Kalendarz rozpoczęty od nowa':brak?`Seria zachowana, prezenty większe o ${prBon(s)}%`:prBon(s)?`Prezenty większe o ${prBon(s)}%`:'Każdy kolejny dzień zwiększa prezenty o 5%'}</span></div><div class="prm"><i>${[0,1,2].map(k=>`<svg viewBox="-12 -12 24 24" class="${k>=MROZ-Math.min(MROZ,brak>MROZ?0:brak)?'uz':''}"><path d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M-3-8.5 0-5.5 3-8.5M-3 8.5 0 5.5 3 8.5"/></svg>`).join('')}</i><small>Zamrożenie</small></div></div>
   <div class="prk">${[0,1,2,3,4,5,6].map(kar).join('')}</div>
-  <button class="prb" data-pr="d" ${mozna?'':'disabled'}>${mozna?`Odbierz ${fmt(prIle(akt))}`:`Jutro: ${fmt(prIle(akt,s+1))}`}</button>
+  <button class="prb" data-pr="d" ${mozna?'':'disabled'}>${mozna?`Odbierz ${IKO('money')}${fmt(prIle(akt))}`:`Jutro ${IKO('money')}${fmt(prIle((by+1)%7,s+1))}`}</button>
   <div class="prc"><b>Prezenty za czas gry</b><span>${nast<0?(c.o<4?'Prezenty czekają na odbiór':'Dzisiejsze prezenty odebrane'):`Następny za ${Math.max(1,Math.ceil(PRC[nast][0]-min))} min`}</span>
-   <div class="prp"><i style="width:${pol}%"></i></div><div class="prg">${PRC.map((q,k)=>{const od=k<c.o,go=!od&&min>=q[0];return`<button data-pr="${k}" class="${od?'od':go?'go':''}" ${go&&k===c.o?'':'disabled'}>${IKO(k===3?'skrzynia':'prezent')}<b>${od?'✓':fmt(prCz(k))}</b><small>${q[0]} min</small></button>`}).join('')}</div></div>
-  <p class="skk${kom?' on':''}" role="status">${kom||'Opuszczony dzień nie cofa kalendarza.'}</p></div>`;
+   <div class="prg"><div class="prp"><i style="width:${pol}%"></i></div>${PRC.map((q,k)=>{const od=k<c.o,go=!od&&min>=q[0];return`<button data-pr="${k}" class="${od?'od':go?'go':''}" ${go&&k===c.o?'':'disabled'}>${IKO(k===3?'skrzynia':'prezent')}<em>${od?'✓':q[0]+' min'}</em><b>${od?'Odebrany':fmt(prCz(k))}</b></button>`}).join('')}</div></div>
+  <p class="skk${kom?' on':''}" role="status">${kom||'Do 3 dni nieobecności seria pozostaje zamrożona.'}</p></div>`;
  $('oknT').querySelectorAll('[data-pr]').forEach(b=>b.onclick=ev_=>{ev_.stopPropagation();odbP(b.dataset.pr)});$('okn').hidden=false;prWid=dzien();prK=prKl()}
 const DIK_=n=>'<i class="dm"></i>'+n;
-function odbP(k){let ile=0;if(k==='d'){if(!prDzis())return;const p=prS(),i=p.i%7,s=prSeria();ile=prIle(i,s);if(!TG()){S.zet=(S.zet||0)+GIFT[i];if(i===6)S.dia+=3}p.s=s;p.d=dzien();p.i=(p.i+1)%7}
+function odbP(k){let ile=0;if(k==='d'){if(!prDzis())return;const p=prS(),i=prNr(),s=prSeria();ile=prIle(i,s);if(!TG()){S.zet=(S.zet||0)+GIFT[i];if(i===6)S.dia+=3}p.s=s;p.d=dzien();p.i=(i+1)%7}
  else{const c=prCzas();k=+k;if(k!==c.o||c.s<PRC[k][0]*60)return;ile=prCz(k);c.o++}
  S.money+=ile;hud(1);save();sfx('done');if(hero)burst(hero.x,1.8,hero.z,16);prezUI();kropki();oknoP('Dodano do kasy: '+fmt(ile)+'.')}
 /* raz dziennie okno otwiera się samo, gdy nic innego nie jest otwarte */
@@ -1899,7 +1902,7 @@ function quality(raw){if(raw>1.5)return;raw=Math.min(raw,.4);if(warm<1.2){warm+=
 function size(){W=innerWidth;H=innerHeight;const P=devicePixelRatio||1;D=Math.min(2,P);GD=QL>3?Math.min(QS[4][0],P):Math.min(QS[QL][0],P);ren.setPixelRatio(GD);ren.setSize(W,H,false);ov.width=W*D;ov.height=H*D;cam.aspect=W/H;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let camW=16;function camera(dt){const a=W/H,vis=Math.max(10/a,a<1?13.5:13),dist=(zf+=((cine?.66:gwC?.7:1)-zf)*(1-Math.exp(-dt*2.6)))*vis/(2*Math.tan(cam.fov*PI/360)),half=vis*a/2;let tx=hero.x-.6*YS,tz=hero.z-.6*YC;if(!playing){tx=0;tz=ROOM.rcp.z+(a<1?-1.8:-.4)}camW=vis;if(cine)pan=null;if(pan){tx=pan.x;tz=pan.z}else if(gwC&&!cine){tx=gwC.g.x;tz=gwC.g.z-.5}else if(przW&&przW.t>0&&playing&&przW.c.br){przW.t-=dt;tx=przW.c.x;tz=przW.c.z}else if(zoomT>0){zoomT-=dt;tz=zoomZ;tx=zoomX}if(cine){const q=cine.s,w=cine.g;tx=w.path.length||cine.end?w.x:q.x;tz=(w.path.length||cine.end?w.z:q.z+.6);if(cine.end){tx=q.x;tz=q.z+.6}}const k=panOn?1:1-Math.exp(-dt*(cine?2.8:zf<.97?3:5));cx+=(tx-cx)*k;cz+=(tz-cz)*k;const p=.86,h=Math.cos(p)*dist;cam.position.set(cx+YS*h,Math.sin(p)*dist,cz+YC*h);cam.lookAt(cx,.5,cz);const e=(half+vis)*.72;seeSek(cx,cz,e,e*1.15);sun.position.set(cx-9,18,cz+1);sun.target.position.set(cx,0,cz)}
 let shown=-1,last=0,sv=0,hudT=0;
-const VER='I4.1',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<3&&vipC(i)<=S.money))?'block':'none'}}
+const VER='I4.2',TM={};let deskT0=0,deskS=0;function hud(dt){const c=fmt(S.money);if(c!==shown){shown=c;$('cash').textContent=c}hudT-=dt;if(hudT<0){hudT=.5;$('dot').style.display=S.served>4&&(UPS.some(u=>S.up[u.id]<mxU(u)&&odU(u)&&upC(u)<=S.money)||openR().some(i=>lvR(i)<3&&vipC(i)<=S.money))?'block':'none'}}
 function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const t_=performance.now();if(!playing&&last&&t_-last<500)return;const raw=last?Math.max(0,(t_-last)/1000):.016,dt=Math.min(document.hidden?2:.16,raw);last=t_;if(playing)quality(raw);{const k=QS[QL][1];ren.shadowMap.autoUpdate=k===1;if(k>1&&fN++%k===0)ren.shadowMap.needsUpdate=true}if(playing||tA<.05)for(let q=dt;q>1e-4;q-=.04)update(Math.min(.04,q));camera(dt);hud(dt);paint();overlay(dt);diaUI(dt);if(playing)rozStep(dt);prezStep(dt);music();sv+=dt;if(sv>4){sv=0;if(playing)save()}}
 addEventListener('pagehide',()=>playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden){playing&&save();AC&&AC.suspend()}else AC&&AC.resume()});
 const rqs=on=>{$('rq').hidden=!on;$('go').hidden=on;$('reset').hidden=on};$('reset').onclick=()=>rqs(true);$('rqn').onclick=()=>rqs(false);
