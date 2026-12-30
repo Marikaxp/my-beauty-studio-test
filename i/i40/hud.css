@@ -123,3 +123,8 @@ button.prd{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;width:10
 .mpo{display:block;width:92px;height:84px}.mpo .salimg{display:block;width:100%!important;height:100%!important;max-width:none;object-fit:contain;background:none!important;border:0!important}.mpk b{display:block;font:400 18px/1.15 var(--t);color:#74203d}.mpk span{display:block;margin-top:2px;font:700 13.5px/1.3 var(--c);color:#8d4a63}.mpk u{display:block;text-decoration:none;font-weight:800;color:#2b8a55}
 .mpk em{position:absolute;top:-12px;left:14px;padding:4px 10px 5px;border:2px solid #fff;border-radius:11px;background:linear-gradient(#ffe48c,#f7b63a);box-shadow:0 1px 0 1px #b9771f66;color:#7a3f05;font:400 12px/1 var(--t);white-space:nowrap}.mpk.pol em{background:linear-gradient(#ff8fbb,#e63b83);color:#fff}.mpk.zam .mpo{filter:grayscale(.55);opacity:.7}
 #oknT.mapaT .pkc{min-width:88px;cursor:pointer}#oknT.mapaT .skk{margin:0;text-align:center}
+
+/* żetony tak samo jak gotówka */
+#zetP{box-sizing:border-box;justify-content:center;padding:0 12px 0 46px!important;border:2px solid #fff9eb!important;border-radius:28px!important;background:linear-gradient(#fffdf7 0%,#ffe8df 100%)!important;color:#771434!important;font:400 17px/1 var(--t)!important;box-shadow:0 3px 0 #b7767960,0 5px 9px #724c4640,inset 0 1px 0 #fff!important;overflow:visible}
+#zetP .zt{position:absolute!important;left:-13px!important;top:50%!important;width:48px!important;height:48px!important;margin:0!important;transform:translateY(-52%);filter:drop-shadow(0 2px 2px #76522e33)}
+@media(min-width:601px){#zetP{padding:0 18px 0 62px!important;font-size:22px!important}#zetP .zt{left:-18px!important;width:64px!important;height:64px!important}}
