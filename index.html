@@ -362,12 +362,12 @@ html,body{font-family:var(--c);color:var(--ink)}
 .sezb span{display:block;line-height:1.3!important}
 @media(max-width:480px){#hud:not(.g1){grid-template-columns:minmax(0,1fr) auto auto!important;gap:7px!important}#hud:not(.g1) .pill{font-size:15.5px;padding-right:10px}#hud:not(.g1) #diap{position:absolute;left:112px;top:67px;margin:0;height:34px;font-size:16px}#zetP{top:78px}}
 </style>
-<link rel="stylesheet" href="i/i35/ui.css?v=i35"><link rel="stylesheet" href="i/i40/hud.css?v=0b26c68b">
+<link rel="stylesheet" href="i/i35/ui.css?v=i35"><link rel="stylesheet" href="i/i40/hud.css?v=97da2689">
 <button class="big" id="next" hidden>Otwórz nowy salon</button>
 
 <script>
 window.lad=p=>{const b=document.getElementById('ladb');if(b)b.style.width=p+'%'};window.addEventListener('error',e=>{if(/WebGL context/i.test(e.message||'')){const el=document.getElementById('ladt');if(el)el.textContent='Do gry potrzebna jest przeglądarka z obsługą grafiki 3D (WebGL).';}});
-{const L=[['three.min.js',14],['dane-a.js?v=3a987511',45],['i/i40/gra.js?v=0b26c68b',80]];window.PAKI_ADR={a:'dane-a.js?v=3a987511',b:'dane-b.js?v=f0b0be7e'};try{const z=JSON.parse(localStorage.getItem('my-beauty-studio-i40')||'0');if(z&&(z.loc||(z.built||[]).length>2))L.splice(2,0,['dane-b.js?v=f0b0be7e',65])}catch(e){}window.ALP_ADR='i/i40/alpy.js?v=23415e99';try{if(JSON.parse(localStorage.getItem('my-beauty-studio-i40')||'0').loc===2)L.splice(-1,0,[window.ALP_ADR,72])}catch(e){}
+{const L=[['three.min.js',14],['dane-a.js?v=3a987511',45],['i/i40/gra.js?v=97da2689',80]];window.PAKI_ADR={a:'dane-a.js?v=3a987511',b:'dane-b.js?v=f0b0be7e'};try{const z=JSON.parse(localStorage.getItem('my-beauty-studio-i40')||'0');if(z&&(z.loc||(z.built||[]).length>2))L.splice(2,0,['dane-b.js?v=f0b0be7e',65])}catch(e){}window.ALP_ADR='i/i40/alpy.js?v=994952e2';try{if(JSON.parse(localStorage.getItem('my-beauty-studio-i40')||'0').loc===2)L.splice(-1,0,[window.ALP_ADR,72])}catch(e){}
 const zle=()=>{const t=document.getElementById('ladt');t.textContent='Brak połączenia. Dotknij, aby spróbować ponownie.';t.parentNode.onclick=()=>location.reload()};
 const nast=i=>{if(i>=L.length)return;const e=document.createElement('script');e.src=L[i][0];e.onload=()=>nast(i+1);e.onerror=zle;lad(L[i][1]);document.body.append(e)};
 for(const[u]of L){const p=document.createElement('link');p.rel='preload';p.as='script';p.href=u;document.head.append(p)}
